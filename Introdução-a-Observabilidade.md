@@ -1,4 +1,4 @@
-### 1. O que é Observabilidade
+### 1. O que é Observabilidade?
 
 **Introdução:** 
 A observabilidade é um atributo fundamental dos sistemas de software modernos, derivado do campo da engenharia de controle. Ela se refere à capacidade de compreender e inferir o estado interno de um sistema a partir de seus dados externos (logs, métricas e traces).
@@ -11,14 +11,14 @@ A observabilidade é um atributo fundamental dos sistemas de software modernos, 
 - **Proatividade e Reatividade:** Observabilidade permite identificar problemas antes que eles afetem significativamente os usuários, bem como diagnosticar falhas já ocorridas.
 
 
-### 1.1 O que a Observabilidade Resolve?
+### 1.1 O que a Observabilidade resolve?
 
 **Desafios Endereçados:**
 - **Complexidade de Sistemas Modernos:** Com a ascensão de microserviços, contêineres e computação em nuvem, os sistemas tornaram-se mais complexos. A observabilidade ajuda a entender esses sistemas multifacetados.
 - **Detecção de Problemas e Resolução:** Ela permite a rápida detecção e solução de problemas, reduzindo o tempo de inatividade e melhorando a experiência do usuário.
 - **Otimização de Desempenho:** Além de resolver problemas, a observabilidade permite otimizar o desempenho do sistema, identificando gargalos e ineficiências.
 
-### 1.2 Diferenças entre Ferramentas de Monitoramento Tradicional e Ferramentas de Observabilidade
+### 1.2 Diferenças entre ferramentas de monitoramento tradicional e as ferramentas de Observabilidade
 
 **Monitoramento Tradicional:**
 - **Foco em Thresholds e Alarmes:** Monitoramento tradicional geralmente depende de limiares predefinidos para gerar alertas.
