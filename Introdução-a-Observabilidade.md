@@ -28,7 +28,7 @@ A observabilidade é um atributo fundamental dos sistemas de software modernos, 
 - **Análise Holística:** Fornece uma visão abrangente do sistema, integrando logs, métricas e traces.
 - **Detecção de Anomalias e Machine Learning:** Usa tecnologias avançadas para detectar problemas potenciais antes que eles ocorram.
 
-### 1.3 Como o Elastic Observability se Encaixa na Observabilidade?
+### 1.3 Como o Elastic Observability se encaixa na Observabilidade?
 
 **Introdução ao Elastic Observability:**
 - **Integração de Dados:** Elastic Observability é uma solução que coleta, correlaciona e analisa dados de logs, métricas e traces.
