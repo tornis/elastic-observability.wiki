@@ -34,8 +34,6 @@ A observabilidade é um atributo fundamental dos sistemas de software modernos, 
 - **Integração de Dados:** Elastic Observability é uma solução que coleta, correlaciona e analisa dados de logs, métricas e traces.
 - **Elastic Stack:** Construído sobre o Elastic Stack, que inclui Elasticsearch, Logstash, Kibana e Beats, proporcionando uma plataforma poderosa para observabilidade.
 
-Claro, vamos detalhar mais os diferenciais do Elastic Observability, enfatizando suas características únicas e vantagens dentro do contexto de observabilidade em sistemas complexos.
-
 ### 1.4 Diferenciais do Elastic Observability
 
 #### **Integração Completa de Dados de Observabilidade**
