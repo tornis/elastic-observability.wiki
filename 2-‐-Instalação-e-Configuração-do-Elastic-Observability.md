@@ -66,3 +66,77 @@ Explicações sobre a tabela:
 - **Linha vs Documento**: No Elasticsearch, um 'documento' é como uma 'linha' em uma tabela de banco de dados relacional. Cada documento possui um conjunto único de campos e cada campo representa um dado específico naquele documento.
 
 - **Coluna vs Campo**: No Elasticsearch, um 'campo' é como uma 'coluna' em uma tabela de banco de dados relacional. Cada campo representa um tipo específico de dado, como texto, data, número etc., que é usado para indexar os documentos de maneira eficiente.
+
+Instalação do Elasticsearch
+
+	```markdown
+	# Instalação e Configuração do Elasticsearch
+
+	## Pré-requisitos
+
+	Antes de começar, certifique-se de que o Java 8 ou superior está instalado em seu sistema. Você pode verificar a versão do Java com o seguinte comando:
+
+	```bash
+	java -version
+	```
+
+	## Instalação do Elasticsearch
+
+	1. Baixe e instale o Elasticsearch a partir do [site oficial do Elasticsearch](https://www.elastic.co/downloads/elasticsearch).
+
+	```bash
+	wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.10.0-linux-x86_64.tar.gz
+	tar -xzf elasticsearch-7.10.0-linux-x86_64.tar.gz
+	```
+
+	2. Entre no diretório do Elasticsearch:
+
+	```bash
+	cd elasticsearch-7.10.0/
+	```
+
+	## Configuração do Elasticsearch
+
+	1. Abra o arquivo de configuração 'elasticsearch.yml' em um editor de texto:
+
+	```bash
+	nano config/elasticsearch.yml
+	```
+
+	2. Configure o Elasticsearch para operar em modo 'single-node', adicione a seguinte linha ao arquivo de configuração:
+
+	```yaml
+	discovery.type: single-node
+	```
+
+	3. Configure o Elasticsearch para responder a todas as redes e interfaces, adicione a seguinte linha ao arquivo de configuração:
+
+	```yaml
+	network.host: 0.0.0.0
+	```
+
+	4. Configure o tamanho da 'Heap Size' para 4GB, adicione as seguintes linhas ao arquivo de configuração:
+
+	```yaml
+	-Xms4g
+	-Xmx4g
+	```
+
+	5. Salve e feche o arquivo.
+
+	## Configuração de Segurança e Comunicação SSL/TLS
+
+	Para configurar a segurança e a comunicação SSL/TLS, você precisará gerar certificados SSL e configurar o Elasticsearch para usar esses certificados. Isso está além do escopo deste guia, mas você pode encontrar mais informações na [documentação oficial do Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/security-settings.html#ssl-tls-settings).
+
+	## Iniciando o Elasticsearch
+
+	Depois de concluir a configuração, você pode iniciar o Elasticsearch com o seguinte comando:
+
+	```bash
+	./bin/elasticsearch
+	```
+
+	O Elasticsearch agora deve estar em execução e pronto para uso!
+	```
+	Por favor, note que este é um exemplo simplificado de instalação e configuração. Para um ambiente de produção, seria necessário considerar outros aspectos, como segurança, performance e tolerância a falhas.
+
