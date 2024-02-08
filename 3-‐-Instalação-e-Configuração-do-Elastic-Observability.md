@@ -15,6 +15,8 @@ No contexto da Elastic Observability, o Elasticsearch desempenha um papel vital 
 
 A arquitetura do Elasticsearch é projetada para ser altamente escalável e resiliente. Vamos explorar os principais componentes que compõem um cluster do Elasticsearch, incluindo shards, réplicas e tipos de nodes.
 
+![Cluster Elasticsearch e seus componentes](https://www.baeldung.com/wp-content/uploads/2023/04/elasticsearch_shards_setup1.png)
+
 #### **Cluster**
 - **Definição:** Um cluster é uma coleção de um ou mais nodes (servidores) que juntos armazenam seus dados e fornecem recursos de indexação e pesquisa.
 - **Cluster ID:** Cada cluster é identificado por um nome único, que é importante para a comunicação entre os nodes.
