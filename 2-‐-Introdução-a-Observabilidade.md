@@ -68,13 +68,13 @@ Esses diferenciais destacam o Elastic Observability como uma solução abrangent
 
 ### 1.5 Ferramentas que compõem o Elastic Observability
 
-**Pilares da Observabilidade:**
+#### **Pilares da Observabilidade:**
 
 * **Métricas:** Quantificam o comportamento do sistema através de medidas como latência, taxa de erros, uso de CPU e memória.
 * **Logs:** Registram eventos e atividades do sistema, fornecendo informações detalhadas sobre o que está acontecendo.
 * **Traces:** Rastreiam o fluxo de requisições através do sistema, mapeando as dependências entre os componentes e identificando gargalos.
 
-**Ferramentas do Elastic Observability:**
+#### **Ferramentas do Elastic Observability:**
 
 | Ferramenta | Pilar | Funcionalidades |
 |---|---|---|
@@ -86,7 +86,7 @@ Esses diferenciais destacam o Elastic Observability como uma solução abrangent
 | **APM (Beats + APM Server)** | Traces | Coleta e análise de traces distribuídos, mapeando o fluxo de requisições e identificando gargalos |
 | **Uptime (Beats + Uptime Server)** | Métricas | Monitoramento da disponibilidade e do tempo de resposta de aplicações e serviços |
 
-**Detalhes Adicionais:**
+#### **Detalhes Adicionais:**
 
 * **Beats:**
     * Ampla variedade de beats para diferentes tipos de dados, como system, filebeat, nginx, mysql, etc.
@@ -110,7 +110,7 @@ Esses diferenciais destacam o Elastic Observability como uma solução abrangent
     * Monitoramento da disponibilidade e do tempo de resposta de aplicações e serviços.
     * Alertas e notificações em caso de problemas.
 
-**Observações:**
+#### **Observações:**
 
 * A tabela acima é apenas um resumo das principais ferramentas do Elastic Observability.
 * Para mais detalhes, consulte a documentação oficial da Elastic: [https://www.elastic.co/guide/en/observability/current/index.html](https://www.elastic.co/guide/en/observability/current/index.html)
