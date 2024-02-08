@@ -64,4 +64,59 @@ A observabilidade é um atributo fundamental dos sistemas de software modernos, 
 - **Comunidade Ativa:** Elastic possui uma comunidade ativa e um ecossistema em crescimento, o que significa um constante desenvolvimento de novos plugins, integrações e melhorias na plataforma.
 - **Recursos Educacionais:** Há uma abundância de documentação, tutoriais e fóruns de discussão disponíveis, facilitando o aprendizado e a adoção da ferramenta por novos usuários.
 
-Esses diferenciais destacam o Elastic Observability como uma solução abrangente e poderosa para monitoramento e análise de sistemas em qualquer escala. 
+Esses diferenciais destacam o Elastic Observability como uma solução abrangente e poderosa para monitoramento e análise de sistemas em qualquer escala.
+
+### 1.5 Ferramentas que compõem o Elastic Observability
+
+**Pilares da Observabilidade:**
+
+* **Métricas:** Quantificam o comportamento do sistema através de medidas como latência, taxa de erros, uso de CPU e memória.
+* **Logs:** Registram eventos e atividades do sistema, fornecendo informações detalhadas sobre o que está acontecendo.
+* **Traces:** Rastreiam o fluxo de requisições através do sistema, mapeando as dependências entre os componentes e identificando gargalos.
+
+**Ferramentas do Elastic Observability:**
+
+| Ferramenta | Pilar | Funcionalidades |
+|---|---|---|
+| **Beats** | Métricas, Logs | Agentes leves para coleta e envio de dados para o Elasticsearch |
+| **Metricbeat** | Métricas | Coleta de métricas de diversos sistemas, incluindo servidores, containers, aplicações e serviços em nuvem |
+| **Logstash** | Logs | Processamento e transformação de logs antes do envio para o Elasticsearch |
+| **Elasticsearch** | Métricas, Logs, Traces | Armazenamento, indexação e busca de logs, métricas e traces |
+| **Kibana** | Métricas, Logs, Traces | Interface de visualização e análise de dados, com dashboards, painéis e ferramentas de investigação |
+| **APM (Beats + APM Server)** | Traces | Coleta e análise de traces distribuídos, mapeando o fluxo de requisições e identificando gargalos |
+| **Uptime (Beats + Uptime Server)** | Métricas | Monitoramento da disponibilidade e do tempo de resposta de aplicações e serviços |
+
+**Detalhes Adicionais:**
+
+* **Beats:**
+    * Ampla variedade de beats para diferentes tipos de dados, como system, filebeat, nginx, mysql, etc.
+    * Suporte para diversos protocolos de envio de dados, como TCP, UDP, HTTP e HTTPS.
+* **Metricbeat:**
+    * Coleta de métricas de CPU, memória, disco, rede, processos, etc.
+    * Integração com diversos sistemas de monitoramento, como Prometheus, Ganglia e SNMP.
+* **Logstash:**
+    * Filtros, parsers e enrichers para transformar e normalizar logs.
+    * Suporte para diversos formatos de log, como JSON, CSV, syslog, etc.
+* **Elasticsearch:**
+    * Armazenamento escalável e de alta performance para grandes volumes de dados.
+    * Mecanismos de busca e análise avançados, com suporte a queries complexas.
+* **Kibana:**
+    * Dashboards e painéis customizáveis para visualizar e analisar dados.
+    * Ferramentas de investigação para identificar e solucionar problemas.
+* **APM:**
+    * Rastreamento de traces distribuídos em ambientes complexos.
+    * Identificação de gargalos e anomalias no desempenho das aplicações.
+* **Uptime:**
+    * Monitoramento da disponibilidade e do tempo de resposta de aplicações e serviços.
+    * Alertas e notificações em caso de problemas.
+
+**Observações:**
+
+* A tabela acima é apenas um resumo das principais ferramentas do Elastic Observability.
+* Para mais detalhes, consulte a documentação oficial da Elastic: [https://www.elastic.co/guide/en/observability/current/index.html](https://www.elastic.co/guide/en/observability/current/index.html)
+
+
+
+
+
+
