@@ -1,6 +1,5 @@
-### Instalação e Configuração do Elasticsearch
+### Introdução ao Elasticsearch
 
-#### Introdução ao Elasticsearch
 O Elasticsearch é um motor de busca e análise distribuído, baseado em Lucene, projetado para lidar com uma grande variedade de tipos de dados e formatos. É um componente central do Elastic Stack, atuando como a espinha dorsal para armazenamento, pesquisa e análise de dados.
 
 **Funcionalidade Chave:**
