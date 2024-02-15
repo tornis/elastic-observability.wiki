@@ -69,69 +69,133 @@ Explicações sobre a tabela:
 
 # Instalação e Configuração do Elasticsearch
 
-## Pré-requisitos
+## Instalação do Elasticsearch em Modo Single-node com Segurança e TLS
 
-Antes de começar, certifique-se de que o Java 8 ou superior está instalado em seu sistema. Você pode verificar a versão do Java com o seguinte comando:
+**Premissa:**
 
-```bash
-java -version
-```
+Este guia demonstra a instalação e configuração básica do Elasticsearch em modo "single-node" para o Elastic Observability. A configuração de um cluster Elasticsearch não será abordada neste momento.
 
-## Instalação do Elasticsearch
+**Sistema Operacional:**
 
-1. Baixe e instale o Elasticsearch a partir do [site oficial do Elasticsearch](https://www.elastic.co/downloads/elasticsearch).
+* Linux (Ubuntu 20.04 LTS utilizado como exemplo)
 
-```bash
-wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.10.0-linux-x86_64.tar.gz
-tar -xzf elasticsearch-7.10.0-linux-x86_64.tar.gz
-```
+**Requisitos:**
 
-2. Entre no diretório do Elasticsearch:
+* Java 11 ou superior instalado
+* Espaço livre em disco de acordo com o tamanho da heap size e volume de dados a serem armazenados
 
-```bash
-cd elasticsearch-7.10.0/
-```
+**Passo a Passo:**
 
-## Configuração do Elasticsearch
-
-1. Abra o arquivo de configuração 'elasticsearch.yml' em um editor de texto:
+**1. Download e Instalação do Elasticsearch:**
 
 ```bash
-nano config/elasticsearch.yml
+# Baixar o pacote DEB do Elasticsearch
+wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.12.1-amd64.deb
+
+# Instalar o Elasticsearch
+sudo dpkg -i elasticsearch-8.12.1-amd64.deb
+
+# Iniciar o serviço Elasticsearch
+sudo systemctl start elasticsearch
+
+# Verificar status do serviço
+sudo systemctl status elasticsearch
 ```
 
-2. Configure o Elasticsearch para operar em modo 'single-node', adicione a seguinte linha ao arquivo de configuração:
+**2. Configuração do Elasticsearch:**
 
-```yaml
-discovery.type: single-node
+**2.1. Configuração da Heap Size:**
+
+Abra o arquivo de configuração do Elasticsearch:
+
+```bash
+sudo vi /etc/elasticsearch/elasticsearch.yml
 ```
 
-3. Configure o Elasticsearch para responder a todas as redes e interfaces, adicione a seguinte linha ao arquivo de configuração:
+Adicione a seguinte linha na seção `jvm.options`:
 
-```yaml
-network.host: 0.0.0.0
 ```
-
-4. Configure o tamanho da 'Heap Size' para 4GB, adicione as seguintes linhas ao arquivo de configuração:
-
-```yaml
 -Xms4g
 -Xmx4g
 ```
 
-5. Salve e feche o arquivo.
+**2.2. Configuração de Rede:**
 
-## Configuração de Segurança e Comunicação SSL/TLS
+Altere o valor de `network.host` para `0.0.0.0` para que o Elasticsearch responda em todas as interfaces:
 
-Para configurar a segurança e a comunicação SSL/TLS, você precisará gerar certificados SSL e configurar o Elasticsearch para usar esses certificados. Isso está além do escopo deste guia, mas você pode encontrar mais informações na [documentação oficial do Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/security-settings.html#ssl-tls-settings).
-
-## Iniciando o Elasticsearch
-
-Depois de concluir a configuração, você pode iniciar o Elasticsearch com o seguinte comando:
-
-```bash
-./bin/elasticsearch
+```
+network.host: 0.0.0.0
 ```
 
-O Elasticsearch agora deve estar em execução e pronto para uso!
+### Passo a Passo para Geração de Certificados Autoassinados
+
+#### 1. **Gerar Certificados Autoassinados:**
+   O Elasticsearch inclui uma ferramenta `elasticsearch-certutil` que facilita a geração de certificados.
+
+   - **Gerar CA (Certificado de Autoridade):**
+     ```bash
+     sudo /usr/share/elasticsearch/bin/elasticsearch-certutil ca --pem
+     ```
+     Isso cria um novo diretório `elastic-stack-ca` contendo o arquivo de chave da CA (`ca.key`) e o certificado da CA (`ca.crt`).
+
+   - **Gerar Certificados SSL para Elasticsearch:**
+     ```bash
+     sudo /usr/share/elasticsearch/bin/elasticsearch-certutil cert --ca-cert elastic-stack-ca/ca.crt --ca-key elastic-stack-ca/ca.key --pem --in config/instances.yml
+     ```
+     Você precisará criar um arquivo `instances.yml` que lista todas as instâncias (nodes) e seus hostnames ou IPs para os quais você deseja gerar certificados.
+
+     **Exemplo de `instances.yml`:**
+     ```yaml
+     instances:
+       - name: "node-1"
+         dns:
+           - "node1.example.com"
+         ip:
+           - "192.168.1.1"
+     ```
+     Isso criará um diretório com os arquivos de certificado e chave para cada instância listada.
+
+#### 2. **Configuração do Elasticsearch (`elasticsearch.yml`):**
+
+   - **Configuração para SSL/TLS no Transporte e HTTP:**
+     Abra o arquivo `/etc/elasticsearch/elasticsearch.yml` e adicione as seguintes configurações:
+
+     ```yaml
+     # Configurações de segurança
+     xpack.security.enabled: true
+
+     # SSL/TLS para o protocolo de transporte
+     xpack.security.transport.ssl.enabled: true
+     xpack.security.transport.ssl.verification_mode: certificate
+     xpack.security.transport.ssl.key: /caminho/para/[node-name]/node.key
+     xpack.security.transport.ssl.certificate: /caminho/para/[node-name]/node.crt
+     xpack.security.transport.ssl.certificate_authorities: [ "/caminho/para/elastic-stack-ca/ca.crt" ]
+
+     # SSL/TLS para HTTP
+     xpack.security.http.ssl.enabled: true
+     xpack.security.http.ssl.key: /caminho/para/[node-name]/node.key
+     xpack.security.http.ssl.certificate: /caminho/para/[node-name]/node.crt
+     xpack.security.http.ssl.certificate_authorities: [ "/caminho/para/elastic-stack-ca/ca.crt" ]
+     ```
+     Substitua `/caminho/para/[node-name]/` pelo caminho real onde os certificados e chaves foram salvos para cada node.
+
+#### 3. **Reinicie o Elasticsearch:**
+   Após configurar os certificados e editar o `elasticsearch.yml`, reinicie o serviço do Elasticsearch para aplicar as mudanças.
+   ```bash
+   sudo systemctl restart elasticsearch
+   ```
+
+#### 4. **Verificação:**
+   Verifique se o Elasticsearch está configurado corretamente com SSL/TLS executando:
+   ```bash
+   curl -X GET "https://localhost:9200" -u "usuário:senha" --cacert /caminho/para/elastic-stack-ca/ca.crt
+   ```
+   Substitua `"usuário:senha"` pelas credenciais apropriadas.
+
+### Notas Finais:
+- Esses certificados são autoassinados e são mais adequados para ambientes de teste e desenvolvimento.
+- Em um ambiente de produção, considere obter certificados de uma Autoridade Certificadora (CA) confiável.
+- Assegure-se de que os caminhos para os certificados e chaves no `elasticsearch.yml` estejam corretos e que as permissões dos arquivos permitam que o Elasticsearch os leia.
+- Lembre-se de configurar as regras de firewall para permitir o tráfego HTTPS, se necessário.
+
 
