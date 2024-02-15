@@ -109,7 +109,7 @@ sudo systemctl status elasticsearch
 Abra o arquivo de configuração do Elasticsearch:
 
 ```bash
-sudo vi /etc/elasticsearch/elasticsearch.yml
+sudo vi /etc/elasticsearch/jvm.options
 ```
 
 Adicione a seguinte linha na seção `jvm.options`:
@@ -119,17 +119,7 @@ Adicione a seguinte linha na seção `jvm.options`:
 -Xmx4g
 ```
 
-**2.2. Configuração de Rede:**
-
-Altere o valor de `network.host` para `0.0.0.0` para que o Elasticsearch responda em todas as interfaces:
-
-```
-network.host: 0.0.0.0
-```
-
-### Passo a Passo para Geração de Certificados Autoassinados
-
-#### 1. **Gerar Certificados Autoassinados:**
+**2.2. Gerar Certificados Autoassinados:**
    O Elasticsearch inclui uma ferramenta `elasticsearch-certutil` que facilita a geração de certificados.
 
    - **Gerar CA (Certificado de Autoridade):**
@@ -139,28 +129,38 @@ network.host: 0.0.0.0
      Isso cria um novo diretório `elastic-stack-ca` contendo o arquivo de chave da CA (`ca.key`) e o certificado da CA (`ca.crt`).
 
    - **Gerar Certificados SSL para Elasticsearch:**
-     ```bash
-     sudo /usr/share/elasticsearch/bin/elasticsearch-certutil cert --ca-cert elastic-stack-ca/ca.crt --ca-key elastic-stack-ca/ca.key --pem --in config/instances.yml
-     ```
-     Você precisará criar um arquivo `instances.yml` que lista todas as instâncias (nodes) e seus hostnames ou IPs para os quais você deseja gerar certificados.
+     Você precisará criar um arquivo `instances.yml` que lista todas as instâncias (nodes) e seus hostnames ou IPs para os quais você deseja gerar 
+     certificados.
 
      **Exemplo de `instances.yml`:**
      ```yaml
      instances:
-       - name: "node-1"
+       - name: "localhost"
          dns:
-           - "node1.example.com"
+           - "localhost.localdomain"
          ip:
-           - "192.168.1.1"
+           - "127.0.0.1"
      ```
-     Isso criará um diretório com os arquivos de certificado e chave para cada instância listada.
+     Isso criará um diretório com os arquivos de certificado e chave para cada instância listada. Agora execute o comando abaixo para geração dos certificados:
 
-#### 2. **Configuração do Elasticsearch (`elasticsearch.yml`):**
+     ```bash
+     sudo /usr/share/elasticsearch/bin/elasticsearch-certutil cert --ca-cert elastic-stack-ca/ca.crt --ca-key elastic-stack-ca/ca.key --pem --in config/instances.yml
+     ```
+
+
+**2.3.  Configuração do Elasticsearch (`elasticsearch.yml`):**
 
    - **Configuração para SSL/TLS no Transporte e HTTP:**
      Abra o arquivo `/etc/elasticsearch/elasticsearch.yml` e adicione as seguintes configurações:
 
      ```yaml
+     
+     cluster.name: cluster-observability
+     node.name: node1
+     network.host: 0.0.0.0
+     http.port: 9200
+     discovery.type: single-node
+
      # Configurações de segurança
      xpack.security.enabled: true
 
@@ -179,23 +179,18 @@ network.host: 0.0.0.0
      ```
      Substitua `/caminho/para/[node-name]/` pelo caminho real onde os certificados e chaves foram salvos para cada node.
 
-#### 3. **Reinicie o Elasticsearch:**
+**2.4. Reinicie o Elasticsearch:**
    Após configurar os certificados e editar o `elasticsearch.yml`, reinicie o serviço do Elasticsearch para aplicar as mudanças.
    ```bash
    sudo systemctl restart elasticsearch
    ```
 
-#### 4. **Verificação:**
+**2.5. **Verificação:**
    Verifique se o Elasticsearch está configurado corretamente com SSL/TLS executando:
    ```bash
-   curl -X GET "https://localhost:9200" -u "usuário:senha" --cacert /caminho/para/elastic-stack-ca/ca.crt
+   curl -X GET "https://localhost:9200" -u "usuário:senha" -k
    ```
    Substitua `"usuário:senha"` pelas credenciais apropriadas.
 
-### Notas Finais:
-- Esses certificados são autoassinados e são mais adequados para ambientes de teste e desenvolvimento.
-- Em um ambiente de produção, considere obter certificados de uma Autoridade Certificadora (CA) confiável.
-- Assegure-se de que os caminhos para os certificados e chaves no `elasticsearch.yml` estejam corretos e que as permissões dos arquivos permitam que o Elasticsearch os leia.
-- Lembre-se de configurar as regras de firewall para permitir o tráfego HTTPS, se necessário.
 
 
