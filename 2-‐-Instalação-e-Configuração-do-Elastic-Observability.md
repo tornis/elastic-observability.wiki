@@ -137,12 +137,13 @@ The generated password for the elastic built-in superuser is : G9nWw7MUdcRpPTUM_
 '/usr/share/elasticsearch/bin/elasticsearch-reset-password -u elastic'.
 ``` 
 Iremos ajustar a senha do usuário **elastic** para uma senha mais simples ok? Para isso vamos executar o comando sugerido para a troca de senha: 
+
 ```bash
 # Defina a senha para 123456
 /usr/share/elasticsearch/bin/elasticsearch-reset-password -u elastic
 ``` 
 
-# Habilitar e Iniciar o serviço Elasticsearch
+## Habilitar e Iniciar o serviço Elasticsearch
 sudo systemctl daemon-reload
 sudo systemctl enable elasticsearch.service
 sudo systemctl start elasticsearch.service
