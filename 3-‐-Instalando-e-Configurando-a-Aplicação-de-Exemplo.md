@@ -79,7 +79,7 @@ Node.js e npm: O frontend Angular requer Node.js e npm (Node Package Manager). I
 Git: Para clonar o repositório do projeto.
 
 ```bash 
-sudo apt install git maven open openjdk-17-jdk 
+sudo apt install git maven openjdk-17-jdk 
 ``` 
 
 #### Passo 2: Clonando o repositório do git:
