@@ -68,8 +68,8 @@ O backend da PetClinic lida com a lógica de negócios da aplicação. Ele receb
 #### Banco de Dados MySQL
 O MySQL é usado como o sistema de gerenciamento de banco de dados para a PetClinic. Ele armazena todos os dados necessários para a aplicação, incluindo informações sobre clientes, pets, visitas, veterinários, etc. O backend interage com o MySQL para realizar operações de CRUD (criar, ler, atualizar, deletar) nos dados.
 
-### Instalação do Backend do PetClinic
-#### Requisitos Iniciais: 
+#### Passo 1: Instalação do Backend do PetClinic
+##### Requisitos Iniciais: 
 Java Development Kit (JDK): O backend do PetClinic é uma aplicação Spring Boot, que requer Java. Instale o JDK (versão 17 ou superior). Você pode verificar se o Java está instalado usando java -version no terminal.
 
 Maven: O Maven é usado para gerenciar as dependências do projeto e construir o backend. Instale o Maven se ainda não estiver instalado.
@@ -82,13 +82,15 @@ Git: Para clonar o repositório do projeto.
 sudo apt install git maven open openjdk-17-jdk 
 ``` 
 
-Clonando o repositório do git:
+#### Passo 2: Clonando o repositório do git:
 ```bash
 cd ~
 git clone https://github.com/spring-petclinic/spring-petclinic-rest.git
 ```
 
-Configurando a aplicação para uso do banco Mysql. Para isso altere o arquivo `application-mysql.properties` localizado em `spring-petclinic-rest/src/main/resources` e ajuste conforme modelo: 
+#### Passo 3: Configurando a aplicação para uso do banco Mysql. 
+Para isso altere o arquivo `application-mysql.properties` localizado em `spring-petclinic-rest/src/main/resources` e ajuste conforme modelo: 
+
 ```bash
 cd spring-petclinic-rest/src/main/resources
 
@@ -113,7 +115,18 @@ vi application.properties
 
 spring.profiles.active=mysql,spring-data-jpa
 ```
-Salve e volte para o diretório `spring-petclinic-rest` e vamos iniciar a aplicação como seguinte comando: 
+Agora vamos fazer um pequeno ajuste no arquivo `initDB.sql` localizado em `src/main/resources/db/mysql/` e remover a seguinte linha: 
+
+```bash
+vi src/main/resources/db/mysql/initDB.sql
+
+GRANT ALL PRIVILEGES ON petclinic.* TO pc@localhost IDENTIFIED BY 'pc';
+```
+
+Salve e volte para o diretório `spring-petclinic-rest`
+
+#### Passo 4: Iniciar a aplicação
+Vamos iniciar a aplicação como seguinte comando: 
 ```bash
 ./mvnw spring-boot:run
 ```
