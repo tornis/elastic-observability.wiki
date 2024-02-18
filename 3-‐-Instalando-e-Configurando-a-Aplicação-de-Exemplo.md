@@ -30,7 +30,7 @@ Uma vez dentro do console do MySQL, use o seguinte comando para alterar a senha:
 ```sql
 CREATE USER 'pc'@'localhost' IDENTIFIED WITH mysql_native_password BY 'petclinic';
 UPDATE user SET plugin='mysql_native_password' WHERE user='pc';
-GRANT ALL PRIVILEGES ON * . * TO 'pc'@'localhost';
+GRANT ALL PRIVILEGES ON *.* TO 'pc'@'localhost';
 ```
 
 #### Passo 5: Aplicar as Mudanças
