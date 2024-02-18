@@ -175,10 +175,13 @@ Adicione a seguinte linha na seção `jvm.options`:
      ```yaml
      
      cluster.name: cluster-observability
-     node.name: node1
+     node.name: node-1
      network.host: 0.0.0.0
      http.port: 9200
      discovery.type: single-node
+     # ATENÇÃO: comente a seguinte linha
+     #cluster.initial_master_nodes: ["srv"]
+     ``` 
 
 **Reinicie o Elasticsearch:**
    Após configurar os certificados e editar o `elasticsearch.yml`, reinicie o serviço do Elasticsearch para aplicar as mudanças.
