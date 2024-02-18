@@ -67,7 +67,7 @@ O backend da PetClinic lida com a lógica de negócios da aplicação. Ele receb
 O MySQL é usado como o sistema de gerenciamento de banco de dados para a PetClinic. Ele armazena todos os dados necessários para a aplicação, incluindo informações sobre clientes, pets, visitas, veterinários, etc. O backend interage com o MySQL para realizar operações de CRUD (criar, ler, atualizar, deletar) nos dados.
 
 ### Instalação do Backend do PetClinic
-### Requisitos Iniciais: 
+#### Requisitos Iniciais: 
 Java Development Kit (JDK): O backend do PetClinic é uma aplicação Spring Boot, que requer Java. Instale o JDK (versão 17 ou superior). Você pode verificar se o Java está instalado usando java -version no terminal.
 
 Maven: O Maven é usado para gerenciar as dependências do projeto e construir o backend. Instale o Maven se ainda não estiver instalado.
@@ -80,5 +80,24 @@ Git: Para clonar o repositório do projeto.
 sudo apt install git maven open openjdk-17-jdk 
 ``` 
 
+Clonando o repositório do git:
+```bash
+cd ~
+git clone https://github.com/spring-petclinic/spring-petclinic-rest.git
+```
 
+Configurando a aplicação para uso do banco Mysql. Para isso altere o arquivo `application-mysql.properties` localizado em `spring-petclinic-rest/src/main/resources` e ajuste conforme modelo: 
+```bash
+cd spring-petclinic-rest/src/main/resources
+
+vi application-mysql.properties
+
+spring.datasource.url = jdbc:mysql://localhost:3306/petclinic?useUnicode=true
+**spring.datasource.username=root**
+**spring.datasource.password=123456**
+spring.datasource.driver-class-name=com.mysql.jdbc.Driver
+spring.jpa.database=MYSQL
+spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect
+spring.jpa.hibernate.ddl-auto=none
+```
 
