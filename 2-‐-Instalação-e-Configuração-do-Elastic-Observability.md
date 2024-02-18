@@ -1,4 +1,4 @@
-### Introdução ao Elasticsearch
+### 2.1. Introdução ao Elasticsearch
 
 O Elasticsearch é um motor de busca e análise distribuído, baseado em Lucene, projetado para lidar com uma grande variedade de tipos de dados e formatos. É um componente central do Elastic Stack, atuando como a espinha dorsal para armazenamento, pesquisa e análise de dados.
 
@@ -10,7 +10,7 @@ O Elasticsearch é um motor de busca e análise distribuído, baseado em Lucene,
 #### Função do Elasticsearch na Solução Elastic Observability
 No contexto da Elastic Observability, o Elasticsearch desempenha um papel vital no armazenamento e análise de dados de observabilidade (logs, métricas e traces). A capacidade de indexar e pesquisar rapidamente grandes volumes de dados é fundamental para uma observabilidade eficaz, permitindo que as equipes detectem e diagnostiquem problemas de forma rápida e precisa.
 
-### Arquitetura do Elasticsearch
+### 2.2. Arquitetura do Elasticsearch
 
 A arquitetura do Elasticsearch é projetada para ser altamente escalável e resiliente. Vamos explorar os principais componentes que compõem um cluster do Elasticsearch, incluindo shards, réplicas e tipos de nodes.
 
@@ -67,9 +67,9 @@ Explicações sobre a tabela:
 
 - **Coluna vs Campo**: No Elasticsearch, um 'campo' é como uma 'coluna' em uma tabela de banco de dados relacional. Cada campo representa um tipo específico de dado, como texto, data, número etc., que é usado para indexar os documentos de maneira eficiente.
 
-# Instalação e Configuração do Elasticsearch
+### 2.2. Instalação e Configuração do Elasticsearch
 
-## Instalação do Elasticsearch em Modo Single-node com Segurança e TLS
+#### Instalação do Elasticsearch em Modo Single-node com Segurança e TLS
 
 **Premissa:**
 
@@ -84,9 +84,9 @@ Este guia demonstra a instalação e configuração básica do Elasticsearch em 
 * Java 11 ou superior instalado
 * Espaço livre em disco de acordo com o tamanho da heap size e volume de dados a serem armazenados
 
-**Passo a Passo:**
+#### **Passo a Passo:**
 
-**1. Download e Instalação do Elasticsearch:**
+** Download e Instalação do Elasticsearch:**
 
 ```bash
 
@@ -151,9 +151,9 @@ sudo systemctl start elasticsearch.service
 sudo systemctl status elasticsearch
 ```
 
-**2. Configuração do Elasticsearch:**
+#### **Configuração do Elasticsearch:**
 
-**2.1. Configuração da Heap Size:**
+**Configuração da Heap Size:**
 
 Abra o arquivo de configuração do Elasticsearch:
 
@@ -167,7 +167,7 @@ Adicione a seguinte linha na seção `jvm.options`:
 -Xmx1g
 ```
 
-**2.2.  Configuração do Elasticsearch (`elasticsearch.yml`):**
+**Configuração do Elasticsearch (`elasticsearch.yml`):**
 
    - **Configuração para SSL/TLS no Transporte e HTTP:**
      Abra o arquivo `/etc/elasticsearch/elasticsearch.yml` e adicione as seguintes configurações:
@@ -180,13 +180,13 @@ Adicione a seguinte linha na seção `jvm.options`:
      http.port: 9200
      discovery.type: single-node
 
-**2.3. Reinicie o Elasticsearch:**
+**Reinicie o Elasticsearch:**
    Após configurar os certificados e editar o `elasticsearch.yml`, reinicie o serviço do Elasticsearch para aplicar as mudanças.
    ```bash
    sudo systemctl restart elasticsearch
    ```
 
-**2.4. **Verificação:**
+**Verificação:**
    Verifique se o Elasticsearch está configurado corretamente com SSL/TLS executando:
    ```bash
    curl -X GET "https://localhost:9200" -u "usuario:senha" -k
