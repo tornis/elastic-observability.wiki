@@ -65,3 +65,20 @@ O backend da PetClinic lida com a lógica de negócios da aplicação. Ele receb
 
 #### Banco de Dados MySQL
 O MySQL é usado como o sistema de gerenciamento de banco de dados para a PetClinic. Ele armazena todos os dados necessários para a aplicação, incluindo informações sobre clientes, pets, visitas, veterinários, etc. O backend interage com o MySQL para realizar operações de CRUD (criar, ler, atualizar, deletar) nos dados.
+
+### Instalação do Backend do PetClinic
+### Requisitos Iniciais: 
+Java Development Kit (JDK): O backend do PetClinic é uma aplicação Spring Boot, que requer Java. Instale o JDK (versão 17 ou superior). Você pode verificar se o Java está instalado usando java -version no terminal.
+
+Maven: O Maven é usado para gerenciar as dependências do projeto e construir o backend. Instale o Maven se ainda não estiver instalado.
+
+Node.js e npm: O frontend Angular requer Node.js e npm (Node Package Manager). Instale-os para gerenciar as dependências do frontend.
+
+Git: Para clonar o repositório do projeto.
+
+```bash 
+sudo apt install git maven open openjdk-17-jdk 
+``` 
+
+
+
