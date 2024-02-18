@@ -128,6 +128,7 @@ Salve e volte para o diretório `spring-petclinic-rest`
 #### Passo 4: Iniciar a aplicação
 Vamos iniciar a aplicação como seguinte comando: 
 ```bash
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
 ./mvnw spring-boot:run
 ```
 O Maven irá baixar as dependências para que a aplicação funcione na totalidade bem como popular as tabelas no banco Mysql
