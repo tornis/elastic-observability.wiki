@@ -229,11 +229,30 @@ Execute o seguinte comando:
 ```bash
 sudo /usr/share/kibana/bin/kibana-encryption-keys generate -q >> /etc/kibana/kibana.yml 
 ```
+#### **Gerando certificados para o Kibana** 
+```bash
+# Gerando certificado alto-assinado:
+sudo /usr/share/elasticsearch/bin/elasticsearch-certutil cert --self-signed --pem 
+
+# Informe o caminho para salvar os certificados:
+Please enter the desired output file [certificate-bundle.zip]: /etc/kibana/certs.zip
+
+#Instale o unzip:
+sudo apt install unzip
+
+#Descompacte o certificados em /etc/kibana:
+sudo unzip /etc/kibana/certs.zip -d /etc/kibana/
+``` 
+Observe que os arquivos estão no diretório: `/etc/kibana/instance`
+
 #### **Configure arquivo kibana.yml conforme modelo abaixo:** 
 
 ```yaml
 server.port: 5601
 server.host: "0.0.0.0"
+server.ssl.enabled: true
+server.ssl.certificate: /etc/kibana/instance/instance.crt
+server.ssl.key: /etc/kibana/instance/instance.key
 ```
 Salve e saia do arquivo
 
