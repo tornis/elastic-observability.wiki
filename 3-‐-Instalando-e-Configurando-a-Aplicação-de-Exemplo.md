@@ -98,6 +98,10 @@ cd spring-petclinic-rest/src/main/resources
 
 vi application-mysql.properties
 
+spring.sql.init.mode=always
+spring.sql.init.schema-locations=classpath*:db/mysql/initDB.sql
+spring.sql.init.data-locations=classpath*:db/mysql/populateDB.sql
+
 spring.datasource.url = jdbc:mysql://localhost:3306/petclinic?useUnicode=true
 spring.datasource.username=root
 spring.datasource.password=123456
