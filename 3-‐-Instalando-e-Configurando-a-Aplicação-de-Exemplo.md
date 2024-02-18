@@ -44,8 +44,13 @@ Depois de alterar a senha, você precisa recarregar as tabelas de privilégios p
 ```sql
 FLUSH PRIVILEGES;
 ```
+#### Passo 6: Criar o banco de dados petclinic
 
-#### Passo 6: Sair do MySQL
+```sql
+CREATE DATABASE petclinic;
+```
+
+#### Passo 7: Sair do MySQL
 Agora você pode sair do console do MySQL:
 
 ```sql
