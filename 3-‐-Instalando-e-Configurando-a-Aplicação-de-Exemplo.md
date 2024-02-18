@@ -117,3 +117,4 @@ Salve e volte para o diretório `spring-petclinic-rest` e vamos iniciar a aplica
 ```bash
 ./mvnw spring-boot:run
 ```
+O Maven irá baixar as dependências para que a aplicação funcione na totalidade bem como popular as tabelas no banco Mysql
