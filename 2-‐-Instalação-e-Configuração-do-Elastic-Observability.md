@@ -89,14 +89,63 @@ Este guia demonstra a instalação e configuração básica do Elasticsearch em 
 **1. Download e Instalação do Elasticsearch:**
 
 ```bash
+
+cd /tmp
+
 # Baixar o pacote DEB do Elasticsearch
 wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.12.1-amd64.deb
 
 # Instalar o Elasticsearch
 sudo dpkg -i elasticsearch-8.12.1-amd64.deb
+```
 
-# Iniciar o serviço Elasticsearch
-sudo systemctl start elasticsearch
+Após a instalação o seguinte resultado é exibido: 
+```bash
+--------------------------- Security autoconfiguration information ------------------------------
+
+Authentication and authorization are enabled.
+TLS for the transport and HTTP layers is enabled and configured.
+
+The generated password for the elastic built-in superuser is : G9nWw7MUdcRpPTUM_so+
+
+If this node should join an existing cluster, you can reconfigure this with
+'/usr/share/elasticsearch/bin/elasticsearch-reconfigure-node --enrollment-token <token-here>'
+after creating an enrollment token on your existing cluster.
+
+You can complete the following actions at any time:
+
+Reset the password of the elastic built-in superuser with
+'/usr/share/elasticsearch/bin/elasticsearch-reset-password -u elastic'.
+
+Generate an enrollment token for Kibana instances with
+ '/usr/share/elasticsearch/bin/elasticsearch-create-enrollment-token -s kibana'.
+
+Generate an enrollment token for Elasticsearch nodes with
+'/usr/share/elasticsearch/bin/elasticsearch-create-enrollment-token -s node'.
+
+-------------------------------------------------------------------------------------------------
+### NOT starting on installation, please execute the following statements to configure elasticsearch service to start automatically using systemd
+ sudo systemctl daemon-reload
+ sudo systemctl enable elasticsearch.service
+### You can start elasticsearch service by executing
+ sudo systemctl start elasticsearch.service
+```
+Observe as seguintes linhas:
+```bash
+The generated password for the elastic built-in superuser is : G9nWw7MUdcRpPTUM_so+
+
+'/usr/share/elasticsearch/bin/elasticsearch-reset-password -u elastic'.
+``` 
+Iremos ajustar a senha do usuário **elastic** para uma senha mais simples ok? Para isso vamos executar o comando sugerido para a troca de senha: 
+```bash
+# Defina a senha para 123456
+/usr/share/elasticsearch/bin/elasticsearch-reset-password -u elastic
+``` 
+
+# Habilitar e Iniciar o serviço Elasticsearch
+sudo systemctl daemon-reload
+sudo systemctl enable elasticsearch.service
+sudo systemctl start elasticsearch.service
 
 # Verificar status do serviço
 sudo systemctl status elasticsearch
@@ -111,44 +160,14 @@ Abra o arquivo de configuração do Elasticsearch:
 ```bash
 sudo vi /etc/elasticsearch/jvm.options
 ```
-
 Adicione a seguinte linha na seção `jvm.options`:
 
 ```
--Xms4g
--Xmx4g
+-Xms1g
+-Xmx1g
 ```
 
-**2.2. Gerar Certificados Autoassinados:**
-   O Elasticsearch inclui uma ferramenta `elasticsearch-certutil` que facilita a geração de certificados.
-
-   - **Gerar CA (Certificado de Autoridade):**
-     ```bash
-     sudo /usr/share/elasticsearch/bin/elasticsearch-certutil ca --pem
-     ```
-     Isso cria um novo diretório `elastic-stack-ca` contendo o arquivo de chave da CA (`ca.key`) e o certificado da CA (`ca.crt`).
-
-   - **Gerar Certificados SSL para Elasticsearch:**
-     Você precisará criar um arquivo `instances.yml` que lista todas as instâncias (nodes) e seus hostnames ou IPs para os quais você deseja gerar 
-     certificados.
-
-     **Exemplo de `instances.yml`:**
-     ```yaml
-     instances:
-       - name: "localhost"
-         dns:
-           - "localhost.localdomain"
-         ip:
-           - "127.0.0.1"
-     ```
-     Isso criará um diretório com os arquivos de certificado e chave para cada instância listada. Agora execute o comando abaixo para geração dos certificados:
-
-     ```bash
-     sudo /usr/share/elasticsearch/bin/elasticsearch-certutil cert --ca-cert elastic-stack-ca/ca.crt --ca-key elastic-stack-ca/ca.key --pem --in config/instances.yml
-     ```
-
-
-**2.3.  Configuração do Elasticsearch (`elasticsearch.yml`):**
+**2.2.  Configuração do Elasticsearch (`elasticsearch.yml`):**
 
    - **Configuração para SSL/TLS no Transporte e HTTP:**
      Abra o arquivo `/etc/elasticsearch/elasticsearch.yml` e adicione as seguintes configurações:
@@ -161,34 +180,16 @@ Adicione a seguinte linha na seção `jvm.options`:
      http.port: 9200
      discovery.type: single-node
 
-     # Configurações de segurança
-     xpack.security.enabled: true
-
-     # SSL/TLS para o protocolo de transporte
-     xpack.security.transport.ssl.enabled: true
-     xpack.security.transport.ssl.verification_mode: certificate
-     xpack.security.transport.ssl.key: /caminho/para/[node-name]/node.key
-     xpack.security.transport.ssl.certificate: /caminho/para/[node-name]/node.crt
-     xpack.security.transport.ssl.certificate_authorities: [ "/caminho/para/elastic-stack-ca/ca.crt" ]
-
-     # SSL/TLS para HTTP
-     xpack.security.http.ssl.enabled: true
-     xpack.security.http.ssl.key: /caminho/para/[node-name]/node.key
-     xpack.security.http.ssl.certificate: /caminho/para/[node-name]/node.crt
-     xpack.security.http.ssl.certificate_authorities: [ "/caminho/para/elastic-stack-ca/ca.crt" ]
-     ```
-     Substitua `/caminho/para/[node-name]/` pelo caminho real onde os certificados e chaves foram salvos para cada node.
-
-**2.4. Reinicie o Elasticsearch:**
+**2.3. Reinicie o Elasticsearch:**
    Após configurar os certificados e editar o `elasticsearch.yml`, reinicie o serviço do Elasticsearch para aplicar as mudanças.
    ```bash
    sudo systemctl restart elasticsearch
    ```
 
-**2.5. **Verificação:**
+**2.4. **Verificação:**
    Verifique se o Elasticsearch está configurado corretamente com SSL/TLS executando:
    ```bash
-   curl -X GET "https://localhost:9200" -u "usuário:senha" -k
+   curl -X GET "https://localhost:9200" -u "usuario:senha" -k
    ```
    Substitua `"usuário:senha"` pelas credenciais apropriadas.
 
