@@ -141,7 +141,6 @@ Iremos ajustar a senha do usuário **elastic** para uma senha mais simples ok? P
 ```bash
 # Defina a senha para 123456
 /usr/share/elasticsearch/bin/elasticsearch-reset-password -u elastic
-``` 
 
 ## Habilitar e Iniciar o serviço Elasticsearch
 sudo systemctl daemon-reload
