@@ -243,7 +243,7 @@ Inicie o serviço do Kibana
 sudo systemctl start kibana
 ```
 
-#### **8. Verifique a Conexão:**
+#### **Verifique a Conexão:**
 Após a inicialização, verifique se o Kibana está corretamente conectado ao Elasticsearch.
 ```
 http://<seu_ip_aqui>:5601
