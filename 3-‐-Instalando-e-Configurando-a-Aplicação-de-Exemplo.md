@@ -28,6 +28,7 @@ sudo mysql
 Uma vez dentro do console do MySQL, use o seguinte comando para alterar a senha:
 
 ```sql
+USE mysql;
 CREATE USER 'pc'@'localhost' IDENTIFIED WITH mysql_native_password BY 'petclinic';
 UPDATE user SET plugin='mysql_native_password' WHERE user='pc';
 GRANT ALL PRIVILEGES ON *.* TO 'pc'@'localhost';
