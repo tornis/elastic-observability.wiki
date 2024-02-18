@@ -67,7 +67,7 @@ Explicações sobre a tabela:
 
 - **Coluna vs Campo**: No Elasticsearch, um 'campo' é como uma 'coluna' em uma tabela de banco de dados relacional. Cada campo representa um tipo específico de dado, como texto, data, número etc., que é usado para indexar os documentos de maneira eficiente.
 
-### 2.2. Instalação e Configuração do Elasticsearch
+### 2.3. Instalação e Configuração do Elasticsearch
 
 #### Instalação do Elasticsearch em Modo Single-node com Segurança e TLS
 
@@ -196,5 +196,55 @@ Adicione a seguinte linha na seção `jvm.options`:
    ```
    Substitua `"usuário:senha"` pelas credenciais apropriadas.
 
+### 2.4. Instalação e Configuração do Kibana
+
+Claro, vamos reescrever o passo a passo para instalar o Kibana em um sistema Ubuntu, desta vez considerando o download do pacote `.deb` para instalação. Este método é útil se você precisar de uma versão específica do Kibana ou se preferir fazer a instalação manualmente ao invés de usar o repositório.
 
 
+#### **Baixe o Pacote .deb do Kibana:**
+Primeiro, você precisa baixar o pacote `.deb` do Kibana do site oficial do Elasticsearch. Certifique-se de escolher a versão compatível com sua versão do Elasticsearch.
+```bash
+wget https://artifacts.elastic.co/downloads/kibana/kibana-8.12.1-amd64.deb
+```
+#### **Instale o Kibana:**
+Após o download, instale o Kibana usando o pacote `.deb` baixado.
+```bash
+sudo dpkg -i kibana-8.12.1-amd64.deb
+```
+#### **Gere um Token de Inscrição no Elasticsearch:**
+Gere um token de inscrição para conectar o Kibana ao Elasticsearch.
+```bash
+sudo /usr/share/elasticsearch/bin/elasticsearch-create-enrollment-token -s kibana
+```
+Anote o token gerado.
+
+#### **Configure o token no Kibana**
+
+```bash
+sudo /usr/share/kibana/bin/kibana-setup --enrollment-token <token_gerado>
+```
+#### **Configure os encryptionKey no Kibana:**
+
+Execute o seguinte comando: 
+```bash
+sudo /usr/share/kibana/bin/kibana-encryption-keys generate -q >> /etc/kibana/kibana.yml 
+```
+#### **Configure arquivo kibana.yml conforme modelo abaixo:** 
+
+```yaml
+server.port: 5601
+server.host: "0.0.0.0"
+```
+Salve e saia do arquivo
+
+#### **Inicie o Kibana e Inscreva-o no Cluster Elasticsearch:**
+Inicie o serviço do Kibana
+```bash
+sudo systemctl start kibana
+```
+
+#### **8. Verifique a Conexão:**
+Após a inicialização, verifique se o Kibana está corretamente conectado ao Elasticsearch.
+```
+http://<seu_ip_aqui>:5601
+```
