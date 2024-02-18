@@ -32,7 +32,8 @@ Para definir ou alterar a senha do usuário root do MySQL via linha de comando, 
 Uma vez dentro do console do MySQL, use o seguinte comando para alterar a senha. Certifique-se de substituir `nova_senha` pela senha que você deseja usar:
 
 ```sql
-ALTER USER 'root'@'localhost' IDENTIFIED BY 'nova_senha'; # Coloque 123456
+UPDATE user SET plugin='mysql_native_password' WHERE User='root';
+ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '123456';
 ```
 
 Este comando atualiza a senha para o usuário root no host `localhost`.
