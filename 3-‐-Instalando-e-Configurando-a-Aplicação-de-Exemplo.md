@@ -93,11 +93,21 @@ cd spring-petclinic-rest/src/main/resources
 vi application-mysql.properties
 
 spring.datasource.url = jdbc:mysql://localhost:3306/petclinic?useUnicode=true
-**spring.datasource.username=root**
-**spring.datasource.password=123456**
+spring.datasource.username=root
+spring.datasource.password=123456
 spring.datasource.driver-class-name=com.mysql.jdbc.Driver
 spring.jpa.database=MYSQL
 spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect
 spring.jpa.hibernate.ddl-auto=none
 ```
+Agora vamos definir que o banco de dados que aplicação ira utilizar será o Mysql. Para isso edite o arquivo `application.properties` dentro do diretório `spring-petclinic-rest/src/main/resources` e ajuste conforme exemplo:
 
+```bash
+vi application.properties 
+
+spring.profiles.active=mysql,spring-data-jpa
+```
+Salve e volte para o diretório `spring-petclinic-rest` e vamos iniciar a aplicação como seguinte comando: 
+```bash
+./mvnw spring-boot:run
+```
