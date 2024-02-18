@@ -50,3 +50,18 @@ Agora você pode sair do console do MySQL:
 ```sql
 exit
 ```
+
+## Instalando e configurando a Aplicação PetClinic
+
+A aplicação PetClinic é um projeto clássico no mundo do desenvolvimento de software, frequentemente usado como um exemplo ou modelo para demonstrar o funcionamento de aplicações com múltiplas camadas. Ela é uma aplicação de gerenciamento de clínica veterinária que permite aos usuários gerenciar informações sobre clientes, pets e visitas ao veterinário. Vamos explorar um pouco mais sobre sua estrutura e como ela se encaixa no contexto do monitoramento com Elastic Observability.
+
+### Estrutura da Aplicação PetClinic
+
+#### Frontend
+O frontend da PetClinic é a interface com a qual os usuários interagem. Geralmente é implementado usando tecnologias web como HTML, CSS e JavaScript, e pode também utilizar frameworks modernos de frontend para melhorar a interatividade e a experiência do usuário. O frontend é responsável por apresentar dados ao usuário e capturar as entradas do usuário, que são então enviadas ao backend para processamento.
+
+#### Backend
+O backend da PetClinic lida com a lógica de negócios da aplicação. Ele recebe solicitações do frontend, processa essas solicitações (como adicionar um novo cliente, registrar um pet, marcar uma consulta, etc.), interage com o banco de dados para armazenar ou recuperar informações, e envia as respostas de volta para o frontend. O backend é tipicamente construído usando uma linguagem de programação como Java, e pode utilizar frameworks como Spring Boot para facilitar o desenvolvimento.
+
+#### Banco de Dados MySQL
+O MySQL é usado como o sistema de gerenciamento de banco de dados para a PetClinic. Ele armazena todos os dados necessários para a aplicação, incluindo informações sobre clientes, pets, visitas, veterinários, etc. O backend interage com o MySQL para realizar operações de CRUD (criar, ler, atualizar, deletar) nos dados.
