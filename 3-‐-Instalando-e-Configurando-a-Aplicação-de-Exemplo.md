@@ -19,24 +19,19 @@ sudo systemctl status mysql.service
 
 Você deve ver uma saída indicando que o serviço está ativo e em execução.
 
-#### Passo 3: Definir a Senha do Root do MySQL
+#### Passo 3: Criar Usuário e Senha da aplicação no Mysql
 Para acessar o console do MySQL, digite:
 
 ```bash
 sudo mysql
 ```
-
-Para definir ou alterar a senha do usuário root do MySQL via linha de comando, você pode seguir os seguintes passos. Este processo é útil se você não definiu uma senha durante a instalação ou se deseja alterá-la posteriormente.
-
-#### Passo 4: Alterar a Senha
-Uma vez dentro do console do MySQL, use o seguinte comando para alterar a senha. Certifique-se de substituir `nova_senha` pela senha que você deseja usar:
+Uma vez dentro do console do MySQL, use o seguinte comando para alterar a senha:
 
 ```sql
-UPDATE user SET plugin='mysql_native_password' WHERE User='root';
-ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '123456';
+CREATE USER 'pc'@'localhost' IDENTIFIED WITH mysql_native_password BY 'petclinic';
+UPDATE user SET plugin='mysql_native_password' WHERE user='pc';
+GRANT ALL PRIVILEGES ON * . * TO 'pc'@'localhost';
 ```
-
-Este comando atualiza a senha para o usuário root no host `localhost`.
 
 #### Passo 5: Aplicar as Mudanças
 Depois de alterar a senha, você precisa recarregar as tabelas de privilégios para que as mudanças entrem em vigor. Faça isso com o seguinte comando:
@@ -103,7 +98,7 @@ spring.sql.init.schema-locations=classpath*:db/mysql/initDB.sql
 spring.sql.init.data-locations=classpath*:db/mysql/populateDB.sql
 
 spring.datasource.url = jdbc:mysql://localhost:3306/petclinic?useUnicode=true
-spring.datasource.username=root
+spring.datasource.username=pc
 spring.datasource.password=123456
 spring.datasource.driver-class-name=com.mysql.jdbc.Driver
 spring.jpa.database=MYSQL
