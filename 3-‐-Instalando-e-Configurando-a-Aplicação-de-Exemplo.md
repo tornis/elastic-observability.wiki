@@ -89,7 +89,7 @@ git clone https://github.com/elastic/spring-petclinic.git
 ```
 
 #### Passo 3: Configurando a aplicação para uso do banco Mysql. 
-Para isso altere o arquivo `application-mysql.properties` localizado em `spring-petclinic-rest/src/main/resources` e ajuste conforme modelo: 
+Para isso altere o arquivo `application-mysql.properties` localizado em `spring-petclinic/src/main/resources` e ajuste conforme modelo: 
 
 ```bash
 cd spring-petclinic/src/main/resources
@@ -109,7 +109,7 @@ spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect
 spring.jpa.hibernate.ddl-auto=none
 
 ```
-Agora vamos definir que o banco de dados que aplicação ira utilizar será o Mysql. Para isso edite o arquivo `application.properties` dentro do diretório `spring-petclinic-rest/src/main/resources` e ajuste conforme exemplo:
+Agora vamos definir que o banco de dados que aplicação ira utilizar será o Mysql. Para isso edite o arquivo `application.properties` dentro do diretório `spring-petclinic/src/main/resources` e ajuste conforme exemplo:
 
 ```bash
 vi application.properties 
@@ -124,7 +124,7 @@ vi src/main/resources/db/mysql/initDB.sql
 GRANT ALL PRIVILEGES ON petclinic.* TO pc@localhost IDENTIFIED BY 'pc';
 ```
 
-Salve e volte para o diretório `spring-petclinic-rest`
+Salve e volte para o diretório `spring-petclinic`
 
 #### Passo 4: Iniciar a aplicação
 Vamos testar a aplicação como seguinte comando: 
