@@ -79,34 +79,35 @@ Node.js e npm: O frontend Angular requer Node.js e npm (Node Package Manager). I
 Git: Para clonar o repositório do projeto.
 
 ```bash 
-sudo apt install git maven openjdk-17-jdk 
+sudo apt install git maven openjdk-8-jdk 
 ``` 
 
 #### Passo 2: Clonando o repositório do git:
 ```bash
 cd ~
-git clone https://github.com/spring-petclinic/spring-petclinic-rest.git
+git clone https://github.com/elastic/spring-petclinic.git
 ```
 
 #### Passo 3: Configurando a aplicação para uso do banco Mysql. 
 Para isso altere o arquivo `application-mysql.properties` localizado em `spring-petclinic-rest/src/main/resources` e ajuste conforme modelo: 
 
 ```bash
-cd spring-petclinic-rest/src/main/resources
+cd spring-petclinic/src/main/resources
 
 vi application-mysql.properties
 
-spring.sql.init.mode=always
-spring.sql.init.schema-locations=classpath*:db/mysql/initDB.sql
-spring.sql.init.data-locations=classpath*:db/mysql/populateDB.sql
+spring.datasource.initialize=true
+spring.datasource.schema=classpath*:db/mysql/initDB.sql
+spring.datasource.data=classpath*:db/mysql/populateDB.sql
 
-spring.datasource.url = jdbc:mysql://localhost:3306/petclinic?useUnicode=true
+spring.datasource.url = jdbc:mysql://127.0.0.1:3306/petclinic?useUnicode=true
 spring.datasource.username=pc
-spring.datasource.password=123456
+spring.datasource.password=petclinic
 spring.datasource.driver-class-name=com.mysql.jdbc.Driver
 spring.jpa.database=MYSQL
 spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect
 spring.jpa.hibernate.ddl-auto=none
+
 ```
 Agora vamos definir que o banco de dados que aplicação ira utilizar será o Mysql. Para isso edite o arquivo `application.properties` dentro do diretório `spring-petclinic-rest/src/main/resources` e ajuste conforme exemplo:
 
@@ -126,9 +127,23 @@ GRANT ALL PRIVILEGES ON petclinic.* TO pc@localhost IDENTIFIED BY 'pc';
 Salve e volte para o diretório `spring-petclinic-rest`
 
 #### Passo 4: Iniciar a aplicação
-Vamos iniciar a aplicação como seguinte comando: 
+Vamos testar a aplicação como seguinte comando: 
 ```bash
-export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
 ./mvnw spring-boot:run
 ```
 O Maven irá baixar as dependências para que a aplicação funcione na totalidade bem como popular as tabelas no banco Mysql
+
+#### Passo 5: Complilando a aplicação PetClinic
+Vamos agora complilar a aplicação com o seguinte comando: 
+```bash
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+mvn -q -B package -DskipTests
+```
+O Maven irá baixar as dependências para que a aplicação funcione na totalidade bem como popular as tabelas no banco Mysql
+
+#### Passo 6: Testando se a aplicação esta respondendo
+Abra o navegador e digite o endereço abaixo: 
+
+[http://localhost:8080/petclinic/swagger-ui.html](http://localhost:8080/petclinic/swagger-ui.html)
+
