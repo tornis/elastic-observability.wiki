@@ -26,9 +26,10 @@ sudo apt-get update
 ```bash
 sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 ``` 
-##### Passo 4: Habilitado o Docker
+##### Passo 4: Habilitado e iniciando o Docker
 ```bash
 sudo systemctl enable docker
+sudo systemctl start docker
 ``` 
 
 
