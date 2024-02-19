@@ -148,3 +148,34 @@ Abra o navegador e digite o endereço abaixo:
 
 [http://localhost:8080/petclinic/swagger-ui.html](http://localhost:8080/petclinic/swagger-ui.html)
 
+
+### Instalação do Frontent do PetClinic
+#### Passo 1: Instalação do Backend do PetClinic
+##### Requisitos Iniciais: 
+Node 8+ e nmp 5.6+ 
+
+#### Passo 1: Instalando o NVM 
+
+```bash 
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
+``` 
+#### Passo 2: Carregando o NVM 
+
+```bash 
+source ~/.bashrc 
+``` 
+
+#### Passo 3: Instalando o NodeJs pelo NVM 
+
+```bash 
+nvm install v8.0.0
+``` 
+Observação: Para listar as versões de NodeJs disponíveis execute o seguinte comando: 
+```bash 
+nvm list-remote
+``` 
+
+
+
+
+
