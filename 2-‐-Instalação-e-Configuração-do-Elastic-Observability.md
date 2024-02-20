@@ -484,7 +484,7 @@ cd /opt/elastic/elastic-instancia3
 Em qualquer instancia execute o comando abaixo:
 
 ```bash
-curl -X GET 'https://localhost:9200/_cat/nodes?v'
+curl -X GET 'https://localhost:9200/_cat/nodes?v' -k -u elastic 
 ```
 Deverá ser exibido 3 linhas contendo as informações das 3 instancias configuradas 
 
