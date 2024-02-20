@@ -231,7 +231,7 @@ sudo /usr/share/kibana/bin/kibana-encryption-keys generate -q >> /etc/kibana/kib
 ```
 #### **Gerando certificados para o Kibana** 
 ```bash
-# Gerando certificado alto-assinado:
+# Gerando certificado auto-assinado:
 sudo /usr/share/elasticsearch/bin/elasticsearch-certutil cert --self-signed --pem 
 
 # Informe o caminho para salvar os certificados:
@@ -267,3 +267,223 @@ Após a inicialização, verifique se o Kibana está corretamente conectado ao E
 ```
 http://<seu_ip_aqui>:5601
 ```
+
+### 2.5. Instalando e configurando um cluster Elasticsearch
+As versões 8 do elasticsearch oferece a configuração de segurança de forma automática, ou seja, basta apenas descompactar o elasticsearch e iniciá-lo que ele irá realizar as seguintes configurações automáticas:
+* Certificados e chaves para TLS são gerados para as camadas de transport e HTTP.
+* As configurações de TLS são gravadas no arquivo elasticsearch.yml.
+* Uma senha é gerada para o usuário elastic.
+* Um token é gerado para o Kibana.
+Vamos então iniciar nossa instância elasticsearch usando esse método:
+
+#### **Ajustando o sistema operacional**
+```bash
+sudo -i
+useradd -d /opt/elastic -m elastic
+chown elastic.elastic /opt/elastic -R
+echo "elastic - nofile 65536" >> /etc/security/limits.conf
+echo "vm.swappiness = 1" >> /etc/sysctl.conf
+echo "vm.max_map_count = 262144" >> /etc/sysctl.conf
+swapoff -a
+sysctl -p
+``` 
+
+#### **Baixando o binário da instalação do Elasticsearch **
+
+```bash
+su - elastic
+cd /opt/elastic
+wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.12.1-linux-x86_64.tar.gz
+tar zxfv elasticsearch-8.12.1-linux-x86_64.tar.gz 
+mv elasticsearch-8.12.1 elastic-instancia1 
+mkdir elastic-instancia1/config/certs
+```
+
+#### **Configurando o Elasticsearch em modo automático**
+
+```bash
+su - elastic
+cd /opt/elastic/elastic-instancia1
+vi config/elasticsearch.yml
+
+cluster.name: cluster-tornis
+node.name: node1
+```
+
+#### **Ajustando a Memória Heap do Elasticsearch**
+
+```bash
+cd /opt/elastic/elastic-instancia1
+vi config/jvm.options.d/lab.options
+
+-Xms1g
+-Xmx1g
+```
+
+#### **Iniciando a instancia Elasticsearch**
+
+```bash
+cd /opt/elastic/elastic-instancia1
+./bin/elasticsearch
+```
+Observação: Fique atendo as mensagens na tela do console pois será exibido os informações de tokens e senha do usuário Elastic
+
+#### **Alterando a senha do usuário Elastic**
+
+```bash
+cd /opt/elastic/elastic-instancia1
+./bin/elasticsearch-reset-password -i -u elastic
+
+This tool will reset the password of the [elastic] user.
+You will be prompted to enter the password.
+Please confirm that you would like to continue [y/N]y
+informe a senha 123456
+```
+
+#### **Instalando o Kibana**
+
+```bash
+su - elastic 
+cd /opt/elastic/
+wget https://artifacts.elastic.co/downloads/kibana/kibana-8.12.1-linux-x86_64.tar.gz 
+tar zxfv kibana-8.12.1-linux-x86_64.tar.gz
+mv kibana-8.12.1 kibana
+cd kibana 
+```
+
+#### **Configurando o Kibana**
+
+```bash
+vi /opt/kibana/config/kibana.yml
+
+server.host: "0.0.0.0"
+```
+
+#### **Gerando o token para configuração do Kibana**
+Vamos gerar um novo token para que a kibana possa conectar no cluster. Para isso, vamos gerar o token na instância 1 conforme comandos abaixo:
+
+```bash
+su - elastic
+cd /opt/elastic/elastic-instancia1
+./bin/elasticsearch-create-enrollment-token -s kibana
+```
+Guarde o token gerado pois iremos utiliza-lo em breve! 
+
+#### **Iniciando o Kibana**
+
+```bash
+su - elastic
+cd /opt/elastic/kibana
+./bin/kibana
+```
+Observação: No console o Kibana exibirá uma url. Abra seu navegador e acessa a url informada conforme exemplo abaixo: 
+![](https://github.com/tornis/elastic-observability/blob/main/kibana_token.png)
+
+#### **Inserindo token no Kibana**
+
+A seguinte tela é exibida. Informe o token fornecido pelo elasticsearch para o ingresso do kibana conforme exemplo e depois clique no botão "Configure Elastic". Agora o Kibana solicita um token de validação para que a configuração possa iniciar. Esse token está na tela de start do Kibana
+
+![](https://github.com/tornis/elastic-observability/blob/main/kibana_token2.png)
+
+Observação: Algumas instalações podem solicitar um novo token pós fornecimento do token. Esse token de 6 caracteres está localizado no console quando vc iniciou o Kibana  
+
+#### **Instalando a Instância 2 do Elastisearch**
+Vamos gerar um novo token para que a instância 2 possa ingressar no cluster. Para isso, vamos gerar o token na instância 1 conforme comandos abaixo:
+
+```bash
+su - elastic
+cd /opt/elastic/elastic-instancia1
+./bin/elasticsearch-create-enrollment-token -s node
+```
+Salve o Token
+
+```bash
+tar zxfv elasticsearch-8.12.1-linux-x86_64.tar.gz
+$ mv elasticsearch-8.12.1 elastic-instancia2
+```
+
+#### **Configurando a Instância 2 do Elastisearch**
+Vamos agora ajustar os seguintes parâmetros do arquivo elasticsearch.yml na instância 2. Para isso siga o modelo abaixo:
+
+```bash
+cd /opt/elastic/elastic-instancia2
+vi config/elasticsearch.yml
+
+cluster.name: cluster-tornis
+node.name: node2
+http.port: 9201
+transport.port: 9301
+```
+
+#### **Configurando Heap da Instância 2 do Elastisearch**
+
+```bash
+cd /opt/elastic/elastic-instancia2
+vi config/jvm.options.d/lab.options
+
+-Xms1g
+-Xmx1g
+```
+Salve o arquivo e vamos iniciar a nossa instância 2.
+
+#### **Iniciando a Instância 2 do Elastisearch**
+
+```bash
+cd /opt/elastic/elastic-instancia2
+./bin/elasticsearch --enrollment-token <coloque o token aqui>
+```
+
+#### **Instalando a Instância 3 do Elastisearch**
+Vamos gerar um novo token para que a instância 3 possa ingressar no cluster. Para isso, vamos gerar o token na instância 1 conforme comandos abaixo:
+
+```bash
+su - elastic
+cd /opt/elastic/elastic-instancia1
+./bin/elasticsearch-create-enrollment-token -s node
+```
+Salve o Token
+
+```bash
+tar zxfv elasticsearch-8.12.1-linux-x86_64.tar.gz
+$ mv elasticsearch-8.12.1 elastic-instancia3
+```
+
+#### **Configurando a Instância 3 do Elastisearch**
+Vamos agora ajustar os seguintes parâmetros do arquivo elasticsearch.yml na instância 3. Para isso siga o modelo abaixo:
+
+```bash
+cd /opt/elastic/elastic-instancia3
+vi config/elasticsearch.yml
+
+cluster.name: cluster-tornis
+node.name: node3
+http.port: 9203
+transport.port: 9303
+```
+
+#### **Configurando Heap da Instância 3 do Elastisearch**
+
+```bash
+cd /opt/elastic/elastic-instancia3
+vi config/jvm.options.d/lab.options
+
+-Xms1g
+-Xmx1g
+```
+Salve o arquivo e vamos iniciar a nossa instância 3.
+
+#### **Iniciando a Instância 3 do Elastisearch**
+
+```bash
+cd /opt/elastic/elastic-instancia3
+./bin/elasticsearch --enrollment-token <coloque o token aqui>
+```
+
+#### **Verificando se todos os nodes estão ativos e funcionas**
+Em qualquer instancia execute o comando abaixo:
+
+```bash
+curl -X GET 'https://localhost:9200/_cat/nodes?v'
+```
+Deverá ser exibido 3 linhas contendo as informações das 3 instancias configuradas 
+
