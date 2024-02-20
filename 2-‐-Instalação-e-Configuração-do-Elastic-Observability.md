@@ -417,7 +417,7 @@ transport.port: 9301
 ```
 
 #### **Configurando Heap da Instância 2 do Elastisearch**
-
+Crie o arquivo lab.options e adicione os valores de Xmx e Xms conforme exemplo abaixo: 
 ```bash
 cd /opt/elastic/elastic-instancia2
 vi config/jvm.options.d/lab.options
@@ -463,7 +463,7 @@ transport.port: 9303
 ```
 
 #### **Configurando Heap da Instância 3 do Elastisearch**
-
+Crie o arquivo lab.options e adicione os valores de Xmx e Xms conforme exemplo abaixo: 
 ```bash
 cd /opt/elastic/elastic-instancia3
 vi config/jvm.options.d/lab.options
