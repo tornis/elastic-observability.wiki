@@ -12,6 +12,7 @@ sudo apt install git python3-venv
 ```bash
 cd ~
 wget https://github.com/tornis/datasets/raw/master/find_search.tar.gz 
+tar zxfv find_search.tar.gz
 ```
 
 #### Passo 3: Criando o ambiente virtual Python
