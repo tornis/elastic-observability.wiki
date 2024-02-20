@@ -288,7 +288,7 @@ swapoff -a
 sysctl -p
 ``` 
 
-#### **Baixando o binário da instalação do Elasticsearch **
+#### **Baixando o binário da instalação do Elasticsearch**
 
 ```bash
 su - elastic
