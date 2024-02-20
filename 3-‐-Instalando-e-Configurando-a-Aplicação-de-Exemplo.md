@@ -11,7 +11,7 @@ sudo apt install git python3-venv
 #### Passo 2: Baixando a aplicação Find Search:
 ```bash
 cd ~
-curl -O find_search.tar.gz https://github.com/tornis/datasets/raw/master/find_search.tar.gz 
+wget https://github.com/tornis/datasets/raw/master/find_search.tar.gz 
 ```
 
 #### Passo 3: Criando o ambiente virtual Python
