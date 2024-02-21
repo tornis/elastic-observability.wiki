@@ -333,3 +333,175 @@ As condicionais no Filebeat são baseadas em condições que podem incluir verif
 - **Clareza na Configuração**: Mantenha as condicionais o mais simples possível para facilitar a manutenção e o entendimento da configuração.
 
 Usar condicionais no Filebeat permite um controle refinado sobre o processamento e roteamento de eventos, tornando-o uma ferramenta extremamente flexível e poderosa para o gerenciamento de logs.
+
+## Metricbeat 
+
+O Metricbeat é um shipper de métricas leves que faz parte do Elastic Stack. Ele é usado para coletar métricas de vários sistemas e serviços, enviando-as para o Elasticsearch ou Logstash para análise. O Metricbeat possui módulos que contêm métricas específicas para diferentes sistemas e serviços, como Apache, MySQL, sistema operacional, etc. Cada módulo pode ter um ou mais "metricsets" que coletam um conjunto específico de métricas.
+
+### Instalação e Configuração do Metricbeat em Ubuntu
+
+#### 1. Download e Instalação do Metricbeat
+
+1. **Baixe o pacote do Metricbeat**:
+   Encontre a URL do pacote mais recente na [página de downloads do Elastic](https://www.elastic.co/downloads/beats/metricbeat) e use `wget` para baixá-lo. Substitua a URL no comando `wget` abaixo com a versão mais recente.
+   ```bash
+   wget https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-8.12.1-amd64.deb
+   ```
+
+2. **Instale o pacote baixado**:
+   ```bash
+   sudo dpkg -i metricbeat-8.12.1-amd64.deb
+   ```
+
+   Substitua `metricbeat-8.12.1-amd64.deb` pelo nome do arquivo baixado.
+
+#### 2. Configuração do Metricbeat
+
+1. **Edite o arquivo de configuração do Metricbeat** (`/etc/metricbeat/metricbeat.yml`):
+   ```bash
+   sudo vim /etc/metricbeat/metricbeat.yml
+   ```
+
+2. **Configure a saída para o Elasticsearch**:
+   ```yaml
+   output.elasticsearch:
+     hosts: ["localhost:9200"]
+     username: "seu_usuario"
+     password: "sua_senha"
+   ```
+
+3. **Salve e feche o arquivo**.
+
+#### 3. Habilitar e Configurar o Módulo System
+
+1. **Habilite o módulo system**:
+   ```bash
+   sudo metricbeat modules enable system
+   ```
+
+#### 4. Teste de Configuração e Saída
+
+1. **Teste a configuração do Metricbeat**:
+   ```bash
+   sudo metricbeat test config
+   ```
+
+2. **Teste a conectividade com o Elasticsearch**:
+   ```bash
+   sudo metricbeat test output
+   ```
+
+3. **Teste se os módulos estão configurados corretamente**:
+   ```bash
+   sudo metricbeat test modules
+   ```
+
+#### 5. Carregar Templates no Elasticsearch
+
+1. **Carregue o template do Metricbeat no Elasticsearch**:
+   ```bash
+   sudo metricbeat setup'
+   ```
+
+#### 6. Iniciar o Metricbeat
+
+1. **Inicie e habilite o Metricbeat para iniciar na inicialização**:
+   ```bash
+   sudo systemctl start metricbeat
+   sudo systemctl enable metricbeat
+   ```
+
+#### 7. Verificação e Testes
+
+1. **Verifique o status do Metricbeat**:
+   ```bash
+   sudo systemctl status metricbeat
+   ```
+
+2. **Verifique os logs do Metricbeat para erros**:
+   ```bash
+   sudo journalctl -u metricbeat
+   ```
+
+3. **Acesse o Kibana e verifique se as métricas estão aparecendo no Elasticsearch**.
+
+Lembre-se de substituir os endereços, usuários e senhas conforme necessário para corresponder à sua configuração do Elasticsearch.
+
+### Laboratório: Configurando o Metricbeat para Coletar Dados do Docker
+
+Este  passo a passo mostrará como configurar o Metricbeat para coletar métricas do serviço Docker em uma máquina local. Vamos assumir que você já tem o Metricbeat instalado e o Docker em execução na sua máquina.
+
+#### 1. Habilitar o Módulo Docker no Metricbeat
+
+1. **Habilite o módulo Docker**:
+   O Metricbeat vem com vários módulos que podem ser habilitados e configurados para coletar métricas de diferentes serviços. Para habilitar o módulo Docker, execute:
+   ```bash
+   sudo metricbeat modules enable docker
+   ```
+
+#### 2. Configurar o Módulo Docker
+
+1. **Edite o arquivo de configuração do módulo Docker**:
+   O arquivo de configuração para o módulo Docker está localizado em `/etc/metricbeat/modules.d/docker.yml`. Abra este arquivo com um editor de texto:
+   ```bash
+   sudo nano /etc/metricbeat/modules.d/docker.yml
+   ```
+
+2. **Configure o módulo Docker**:
+   Dentro do arquivo `docker.yml`, você encontrará várias configurações que podem ser ajustadas. As configurações padrão geralmente são suficientes para começar, mas você pode precisar ajustar algumas opções, como endpoints ou métricas específicas a serem coletadas. Certifique-se de que a configuração esteja descomentada (sem `#` no início das linhas) e ajustada conforme necessário.
+
+   Exemplo de configuração básica:
+   ```yaml
+   - module: docker
+     metricsets:
+       - container
+       - cpu
+       - diskio
+       - healthcheck
+       - info
+       - memory
+       - network
+     hosts: ["unix:///var/run/docker.sock"]
+     period: 10s
+   ```
+
+3. **Salve e feche o arquivo**.
+
+#### 3. Testar a Configuração do Módulo
+
+1. **Teste a configuração do Metricbeat**:
+   Verifique se a configuração do Metricbeat não contém erros de sintaxe.
+   ```bash
+   sudo metricbeat test config
+   ```
+
+2. **Teste o módulo Docker**:
+   Verifique se o Metricbeat pode se conectar ao Docker e coletar métricas.
+   ```bash
+   sudo metricbeat test modules docker
+   ```
+
+#### 4. Iniciar o Metricbeat
+
+1. **Inicie o serviço Metricbeat**:
+   Após confirmar que a configuração está correta, inicie o serviço Metricbeat.
+   ```bash
+   sudo systemctl start metricbeat
+   ```
+
+2. **Habilite o Metricbeat para iniciar na inicialização**:
+   ```bash
+   sudo systemctl enable metricbeat
+   ```
+
+#### 5. Verificar a Coleta de Métricas
+
+1. **Verifique se o Metricbeat está coletando e enviando métricas**:
+   Você pode verificar o status do serviço e os logs para garantir que tudo está funcionando conforme esperado.
+   ```bash
+   sudo systemctl status metricbeat
+   sudo journalctl -u metricbeat
+   ```
+
+2. **Verifique as métricas no Elasticsearch/Kibana**:
+   Acesse o Kibana e navegue até a seção de monitoramento/observabilidade para visualizar as métricas coletadas do Docker.
