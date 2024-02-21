@@ -196,3 +196,78 @@ Essas combinações permitem um alto grau de flexibilidade para lidar com difere
 - **Teste sua Configuração**: Sempre teste sua configuração com alguns exemplos de logs para garantir que as expressões regulares estão funcionando como esperado. Segue um bom site para validar a expressão multiline [Teste de Multiline em GO Playground](https://play.golang.org/p/uAd5XHxscu)
 - **Ajuste conforme Necessário**: Dependendo da formatação exata dos logs da sua aplicação, você pode precisar ajustar a expressão regular.
 - **Performance**: Tenha em mente que o processamento de logs multilinha pode ser mais intensivo em termos de recursos, então monitore a performance conforme necessário.
+
+#### Processadores no Filebeat
+
+Os processadores no Filebeat são usados para realizar transformações e melhorias nos dados coletados antes de enviá-los para o destino especificado (como Elasticsearch ou Logstash). Eles permitem que você manipule e enriqueça os dados dos logs em tempo real. Isso inclui uma variedade de operações, como filtragem de eventos, enriquecimento de dados, controle de estrutura de dados, e muito mais.
+
+##### Capacidades dos Processadores
+
+1. **Modificar Dados**: Alterar, adicionar ou excluir campos nos dados de eventos.
+2. **Controle de Fluxo**: Decidir se um evento deve ser mantido ou descartado.
+3. **Enriquecimento de Dados**: Adicionar informações adicionais aos eventos, como dados geográficos de endereços IP.
+4. **Anonimização de Dados**: Ocultar ou mascarar dados sensíveis.
+5. **Manipulação de Erros**: Capturar e tratar erros nos dados de eventos.
+
+##### Exemplos de Configuração de Processadores Comuns
+
+1. **Adicionar Campo Hostname**:
+   ```yaml
+   processors:
+     - add_host_metadata: ~
+   ```
+
+2. **Descartar Eventos com Base em Condição**:
+   ```yaml
+   processors:
+     - drop_event:
+         when:
+             regexp:
+                 message: "^DEBUG"
+   ```
+   Este exemplo descarta eventos cuja mensagem começa com "DEBUG".
+
+3. **Adicionar Informações GeoIP a partir de um Endereço IP**:
+   ```yaml
+   processors:
+     - add_geoip:
+         field: client.ip
+   ```
+   Adiciona dados geográficos ao evento com base no campo `client.ip`.
+
+4. **Anonimizar Dados Sensíveis**:
+   ```yaml
+   processors:
+     - anonymize:
+         fields:
+           - source.ip
+         target: source.ip_anonymized
+   ```
+   Este exemplo cria uma versão anonimizada do campo `source.ip`.
+
+5. **Converter o Formato de um Campo**:
+   ```yaml
+   processors:
+     - convert:
+         fields:
+           - {from: "message", to: "log_message", type: "string"}
+         mode: rename
+   ```
+   Converte o campo `message` para o tipo string e o renomeia para `log_message`.
+
+6. **Decodificar JSON**:
+   ```yaml
+   processors:
+     - decode_json_fields:
+         fields: ["message"]
+         target: ""
+   ```
+   Decodifica o campo `message` que contém JSON, adicionando seus objetos e arrays como campos no documento.
+
+##### Considerações ao Usar Processadores
+
+- **Ordem de Execução**: Os processadores são executados na ordem em que são definidos no arquivo de configuração. A ordem pode afetar o resultado final.
+- **Teste as Configurações**: Sempre teste suas configurações em um ambiente controlado para garantir que os processadores estejam funcionando como esperado.
+- **Performance**: Alguns processadores podem ser mais intensivos em termos de recursos. Monitore a performance do Filebeat, especialmente ao usar processadores complexos ou em grande quantidade.
+
+Os processadores oferecem uma maneira poderosa de pré-processar dados de log, permitindo uma coleta de dados mais eficiente e relevante para suas necessidades de análise e monitoramento.
