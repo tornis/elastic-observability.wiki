@@ -91,7 +91,7 @@ Filebeat é um shipper de logs leve, parte do Elastic Stack, usado para enviar l
 Lembre-se de substituir os endereços, usuários e senhas conforme necessário para corresponder à sua configuração do Elasticsearch.
 
 
-#### "Inputs" do Filebeat
+### "Inputs" do Filebeat
 
 No Filebeat, os "inputs" são componentes responsáveis por especificar como os dados de log são coletados. Cada input é configurado para coletar dados de uma fonte específica, como arquivos de log, mensagens de syslog, ou até mesmo de filas de mensagens como Kafka. Os inputs determinam o método de coleta e os tipos de dados a serem coletados, permitindo uma grande flexibilidade e personalização na coleta de logs.
 
@@ -139,13 +139,13 @@ filebeat.inputs:
 
 Lembre-se de ajustar a configuração conforme as necessidades específicas do seu ambiente e dos tipos de logs que você está coletando. Mais detalhes em: [https://www.elastic.co/guide/en/beats/filebeat/current/configuration-filebeat-options.html](https://www.elastic.co/guide/en/beats/filebeat/current/configuration-filebeat-options.html)
 
-#### Uso de Multiline no Filebeat
+### Uso de Multiline no Filebeat
 
 O suporte a logs multilinha no Filebeat é essencial para lidar com logs que consistem em múltiplas linhas, como é comum em stack traces de erros em aplicações Java. Em um log multilinha, uma mensagem de erro pode se estender por várias linhas, e é importante que essas linhas sejam tratadas como uma única entrada de log para análise correta.
 
 O Filebeat usa expressões regulares para identificar a primeira linha de uma nova mensagem de log. Quando ele encontra uma linha que não corresponde à expressão regular, ele a trata como parte da mensagem de log anterior.
 
-##### Exemplo de Configuração Multilinha para Logs de Aplicações Java
+#### Exemplo de Configuração Multilinha para Logs de Aplicações Java
 
 Vamos configurar um input `filestream` no Filebeat para tratar logs multilinha de uma aplicação Java. Stack traces em Java geralmente começam com uma linha contendo uma exceção e são seguidas por várias linhas, cada uma começando com um espaço em branco (geralmente um tab ou quatro espaços).
 
@@ -197,11 +197,11 @@ Essas combinações permitem um alto grau de flexibilidade para lidar com difere
 - **Ajuste conforme Necessário**: Dependendo da formatação exata dos logs da sua aplicação, você pode precisar ajustar a expressão regular.
 - **Performance**: Tenha em mente que o processamento de logs multilinha pode ser mais intensivo em termos de recursos, então monitore a performance conforme necessário.
 
-#### Processadores no Filebeat
+### Processadores no Filebeat
 
 Os processadores no Filebeat são usados para realizar transformações e melhorias nos dados coletados antes de enviá-los para o destino especificado (como Elasticsearch ou Logstash). Eles permitem que você manipule e enriqueça os dados dos logs em tempo real. Isso inclui uma variedade de operações, como filtragem de eventos, enriquecimento de dados, controle de estrutura de dados, e muito mais.
 
-##### Capacidades dos Processadores
+#### Capacidades dos Processadores
 
 1. **Modificar Dados**: Alterar, adicionar ou excluir campos nos dados de eventos.
 2. **Controle de Fluxo**: Decidir se um evento deve ser mantido ou descartado.
@@ -209,7 +209,7 @@ Os processadores no Filebeat são usados para realizar transformações e melhor
 4. **Anonimização de Dados**: Ocultar ou mascarar dados sensíveis.
 5. **Manipulação de Erros**: Capturar e tratar erros nos dados de eventos.
 
-##### Exemplos de Configuração de Processadores Comuns
+#### Exemplos de Configuração de Processadores Comuns
 
 1. **Adicionar Campo Hostname**:
    ```yaml
@@ -280,7 +280,7 @@ As condicionais no Filebeat permitem controlar o fluxo de processamento de event
 
 As condicionais no Filebeat são baseadas em condições que podem incluir verificações de existência de campo, comparações de valores, correspondência de regex, entre outras. Elas são frequentemente usadas em conjunto com processadores ou na definição de outputs para direcionar o fluxo de dados.
 
-##### Exemplos de Uso de Condicionais
+#### Exemplos de Uso de Condicionais
 
 1. **Condicionais em Processadores**:
    Suponha que você queira adicionar um campo a um evento, mas apenas se outro campo específico existir.
@@ -317,14 +317,14 @@ As condicionais no Filebeat são baseadas em condições que podem incluir verif
 
    Aqui, os eventos com nível de log `ERROR` são enviados para um cluster Elasticsearch, enquanto todos os outros eventos são enviados para outro.
 
-##### Possibilidades com Condicionais
+#### Possibilidades com Condicionais
 
 - **Verificações de Existência**: `has_field`, `has_fields`.
 - **Comparação de Valores**: `equals`, `not`, `less_than`, `greater_than`.
 - **Padrões de Regex**: `regexp`, `not_regexp`.
 - **Combinações**: `and`, `or`, `not` para combinar várias condições.
 
-##### Considerações ao Usar Condicionais
+#### Considerações ao Usar Condicionais
 
 - **Desempenho**: Embora as condicionais sejam poderosas, elas podem adicionar complexidade à configuração. Use-as de maneira ponderada para não impactar negativamente o desempenho.
 - **Teste Cuidadosamente**: As condicionais podem alterar significativamente o fluxo de dados. Teste as configurações em um ambiente controlado para garantir que elas funcionem como esperado.
