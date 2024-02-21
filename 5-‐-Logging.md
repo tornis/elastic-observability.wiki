@@ -575,3 +575,157 @@ Este  passo a passo mostrará como configurar o Metricbeat para coletar métrica
 
 2. **Verifique as métricas no Elasticsearch/Kibana**:
    Acesse o Kibana e navegue até a seção de monitoramento/observabilidade para visualizar as métricas coletadas do Docker.
+
+## Heartbeat/UpTime
+
+Heartbeat é uma ferramenta de monitoramento do Elastic Stack que verifica periodicamente a disponibilidade de serviços em sua rede. Ele é usado para monitorar a saúde e a performance de serviços e sistemas, realizando verificações regulares para garantir que eles estejam funcionando conforme esperado. Heartbeat suporta vários tipos de verificações, incluindo ICMP (ping), TCP, HTTP, e muito mais. Ele é particularmente útil para monitorar a saúde de serviços web, bancos de dados, e outros serviços de rede.
+
+### Instalação e Configuração do Heartbeat em Ubuntu
+
+#### 1. Download e Instalação do Heartbeat
+
+1. **Baixe o pacote do Heartbeat**:
+   Encontre a URL do pacote mais recente na [página de downloads do Elastic](https://www.elastic.co/downloads/beats/heartbeat) e use `wget` para baixá-lo. Substitua a URL no comando `wget` abaixo com a versão mais recente.
+   ```bash
+   wget https://artifacts.elastic.co/downloads/beats/heartbeat/heartbeat-8.12.1-amd64.deb
+   ```
+
+2. **Instale o pacote baixado**:
+   ```bash
+   sudo dpkg -i heartbeat-8.12.1-amd64.deb
+   ```
+
+   Substitua `heartbeat-8.12.1-amd64.deb` pelo nome do arquivo baixado.
+
+#### 2. Configuração do Heartbeat
+
+1. **Edite o arquivo de configuração do Heartbeat** (`/etc/heartbeat/heartbeat.yml`):
+   ```bash
+   sudo nano /etc/heartbeat/heartbeat.yml
+   ```
+
+2. **Configure a saída para o Elasticsearch**:
+   ```yaml
+   output.elasticsearch:
+     hosts: ["localhost:9200"]
+     username: "seu_usuario"
+     password: "sua_senha"
+   ```
+
+3. **Adicione uma configuração para testar o Docker**:
+   Você pode configurar o Heartbeat para testar a disponibilidade do serviço Docker em sua máquina local usando uma verificação HTTP ou TCP. Por exemplo, para verificar se a API do Docker está respondendo:
+   ```yaml
+   - type: http
+     schedule: '@every 10s'
+     urls: ["http://localhost:2375/version"]
+     timeout: 3s
+   ```
+
+   Este exemplo configura o Heartbeat para fazer uma requisição HTTP para a API do Docker a cada 10 segundos.
+
+4. **Salve e feche o arquivo**.
+
+#### 3. Teste de Configuração e Saída
+
+1. **Teste a configuração do Heartbeat**:
+   Verifique se a configuração do Heartbeat não contém erros de sintaxe.
+   ```bash
+   sudo heartbeat test config
+   ```
+
+2. **Teste a conectividade com o Elasticsearch**:
+   Verifique se o Heartbeat pode se conectar ao Elasticsearch.
+   ```bash
+   sudo heartbeat test output
+   ```
+
+#### 4. Iniciar o Heartbeat
+
+1. **Inicie o serviço Heartbeat**:
+   Após confirmar que a configuração está correta, inicie o serviço Heartbeat.
+   ```bash
+   sudo systemctl start heartbeat
+   ```
+
+2. **Habilite o Heartbeat para iniciar na inicialização**:
+   ```bash
+   sudo systemctl enable heartbeat
+   ```
+
+#### 5. Verificação e Testes
+
+1. **Verifique o status do Heartbeat**:
+   ```bash
+   sudo systemctl status heartbeat
+   ```
+
+2. **Verifique os logs do Heartbeat para erros**:
+   ```bash
+   sudo journalctl -u heartbeat
+   ```
+
+3. **Acesse o Kibana e verifique se os dados de monitoramento estão aparecendo**.
+
+### Monitores no Heartbeat
+
+No Heartbeat, os "monitores" são responsáveis por realizar verificações periódicas em serviços e sistemas para avaliar sua disponibilidade e desempenho. Cada monitor especifica um tipo de verificação, como HTTP, TCP, ICMP (ping), entre outros. Eles são configurados para testar se um serviço está ativo (up) ou inativo (down) e podem coletar métricas adicionais, como tempo de resposta.
+
+Os monitores são altamente configuráveis e podem ser ajustados para atender a necessidades específicas, como definir intervalos de verificação, timeouts, e condições para considerar um serviço como ativo ou inativo.
+
+### Exemplo de Monitoramento de um Site com Heartbeat
+
+Vamos configurar um monitor no Heartbeat para verificar a disponibilidade do site "https://www.tornis.com.br". Queremos que o Heartbeat marque o site como ativo (up) se receber uma resposta com código HTTP 200.
+
+#### Configuração do Monitor
+
+1. **Abra o arquivo de configuração do Heartbeat**:
+   ```bash
+   sudo nano /etc/heartbeat/heartbeat.yml
+   ```
+
+2. **Adicione a configuração do monitor HTTP**:
+   No arquivo `heartbeat.yml`, adicione a seguinte configuração:
+   ```yaml
+   heartbeat.monitors:
+   - type: http
+     schedule: '@every 10s' # Verifica o site a cada 10 segundos
+     urls: ["https://www.tornis.com.br"]
+     timeout: 5s
+     check.response:
+       status: 200
+   ```
+
+   Esta configuração define um monitor do tipo HTTP que verifica o site "https://www.tornis.com.br" a cada 10 segundos. O monitor considera o serviço como ativo se a resposta tiver um código de status HTTP 200.
+
+3. **Salve e feche o arquivo**.
+
+#### Teste e Verificação
+
+1. **Teste a configuração do Heartbeat**:
+   Verifique se não há erros de sintaxe na configuração.
+   ```bash
+   sudo heartbeat test config
+   ```
+
+2. **Inicie ou reinicie o serviço Heartbeat**:
+   Para aplicar as novas configurações, reinicie o Heartbeat.
+   ```bash
+   sudo systemctl restart heartbeat
+   ```
+
+3. **Verifique o status do Heartbeat**:
+   Confirme se o serviço está rodando sem erros.
+   ```bash
+   sudo systemctl status heartbeat
+   ```
+
+4. **Verifique os logs do Heartbeat**:
+   Procure por mensagens indicando a execução dos testes e seus resultados.
+   ```bash
+   sudo journalctl -u heartbeat
+   ```
+
+5. **Acesse o Kibana para visualizar os resultados**:
+   No Kibana, você pode visualizar os dados de monitoramento coletados pelo Heartbeat, incluindo a disponibilidade do site "https://www.tornis.com.br".
+
+Este monitoramento simples permite que você acompanhe a disponibilidade de um site e seja alertado em caso de inatividade ou problemas de resposta.
