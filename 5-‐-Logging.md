@@ -334,6 +334,76 @@ As condicionais no Filebeat são baseadas em condições que podem incluir verif
 
 Usar condicionais no Filebeat permite um controle refinado sobre o processamento e roteamento de eventos, tornando-o uma ferramenta extremamente flexível e poderosa para o gerenciamento de logs.
 
+### Laboratório: Configurando o Filebeat para Coletar Logs do Docker
+
+Este passo a passo mostrará como configurar o Filebeat para coletar logs do serviço Docker em uma máquina local. Vamos assumir que você já tem o Filebeat instalado e o Docker em execução na sua máquina.
+
+#### 1. Configurar o Input do Filebeat para o Docker
+
+1. **Edite o arquivo de configuração do Filebeat**:
+   O arquivo de configuração principal do Filebeat está localizado em `/etc/filebeat/filebeat.yml`. Abra este arquivo com um editor de texto:
+   ```bash
+   sudo vim /etc/filebeat/filebeat.yml
+   ```
+
+2. **Adicione um input para o Docker**:
+   No arquivo de configuração, você precisará adicionar um input específico para coletar logs do Docker. O Filebeat pode coletar logs diretamente dos contêineres Docker usando os logs que o Docker escreve em arquivos. Esses arquivos geralmente estão localizados em `/var/lib/docker/containers/*/*.log`.
+   
+   Adicione o seguinte input ao seu `filebeat.yml`:
+   ```yaml
+   - type: container
+     enabled: true
+     paths:
+       - '/var/lib/docker/containers/*/*.log'
+     processors:
+       - add_docker_metadata: ~
+
+   ```
+
+   Este input configura o Filebeat para ler os arquivos de log do Docker, tratando-os como JSON e movendo as chaves JSON para o nível superior do documento.
+
+3. **Salve e feche o arquivo**.
+
+#### 2. Testar a Configuração do Filebeat
+
+1. **Teste a configuração do Filebeat**:
+   Verifique se a configuração do Filebeat não contém erros de sintaxe.
+   ```bash
+   sudo filebeat test config
+   ```
+
+2. **Teste o input do Docker**:
+   Verifique se o Filebeat pode ler os arquivos de log do Docker.
+   ```bash
+   sudo filebeat -e -d "input"
+   ```
+
+#### 3. Iniciar o Filebeat
+
+1. **Inicie o serviço Filebeat**:
+   Após confirmar que a configuração está correta, inicie o serviço Filebeat.
+   ```bash
+   sudo systemctl start filebeat
+   ```
+
+2. **Habilite o Filebeat para iniciar na inicialização**:
+   ```bash
+   sudo systemctl enable filebeat
+   ```
+
+#### 4. Verificar a Coleta de Logs
+
+1. **Verifique se o Filebeat está coletando e enviando logs**:
+   Você pode verificar o status do serviço e os logs para garantir que tudo está funcionando conforme esperado.
+   ```bash
+   sudo systemctl status filebeat
+   sudo journalctl -u filebeat
+   ```
+
+2. **Verifique os logs no Elasticsearch/Kibana**:
+   Acesse o Kibana e navegue até a seção de logs para visualizar os logs coletados do Docker.
+
+
 ## Metricbeat 
 
 O Metricbeat é um shipper de métricas leves que faz parte do Elastic Stack. Ele é usado para coletar métricas de vários sistemas e serviços, enviando-as para o Elasticsearch ou Logstash para análise. O Metricbeat possui módulos que contêm métricas específicas para diferentes sistemas e serviços, como Apache, MySQL, sistema operacional, etc. Cada módulo pode ter um ou mais "metricsets" que coletam um conjunto específico de métricas.
