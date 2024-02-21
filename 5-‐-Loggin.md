@@ -1,6 +1,8 @@
-### Instalação e Configuração do Filebeat
+## Filebeat 
 
 Filebeat é um shipper de logs leve, parte do Elastic Stack, usado para enviar logs de arquivos para o Elasticsearch ou Logstash. Ele é projetado para ser eficiente, confiável e fácil de configurar. O Filebeat monitora os arquivos de log ou locais que você especifica, coleta os logs e os encaminha para o Elasticsearch ou Logstash para indexação. Uma das principais vantagens do Filebeat é a sua capacidade de gerenciar backpressure, ou seja, ele regula a velocidade com que envia os logs, baseando-se na capacidade do destino em processá-los.
+
+### Instalação e Configuração do Filebeat
 
 #### Pré-requisitos
 - Um sistema Ubuntu (versão recomendada: 20.04 ou mais recente).
