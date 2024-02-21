@@ -89,3 +89,95 @@ Filebeat é um shipper de logs leve, parte do Elastic Stack, usado para enviar l
 3. **Acesse o Kibana e verifique se os logs do sistema estão aparecendo no Elasticsearch**.
 
 Lembre-se de substituir os endereços, usuários e senhas conforme necessário para corresponder à sua configuração do Elasticsearch.
+
+
+#### "Inputs" do Filebeat
+
+No Filebeat, os "inputs" são componentes responsáveis por especificar como os dados de log são coletados. Cada input é configurado para coletar dados de uma fonte específica, como arquivos de log, mensagens de syslog, ou até mesmo de filas de mensagens como Kafka. Os inputs determinam o método de coleta e os tipos de dados a serem coletados, permitindo uma grande flexibilidade e personalização na coleta de logs.
+
+Existem vários tipos de inputs no Filebeat, cada um adequado para diferentes tipos de fontes de dados. Alguns dos inputs mais comuns incluem:
+
+- `log`: Para coletar logs de arquivos.
+- `filestream`: Uma versão mais nova e mais flexível do input `log`.
+- `syslog`: Para mensagens syslog.
+- `httpjson`: Para coletar dados via requisições HTTP JSON.
+- `tcp` e `udp`: Para coletar dados enviados sobre TCP ou UDP.
+
+#### Configurando o Input "filestream"
+
+O input `filestream` é uma evolução do input `log` tradicional, oferecendo mais recursos e flexibilidade. Ele é usado para ler linhas de arquivos de log.
+
+##### Exemplo de Configuração do Input `filestream`
+
+Aqui está um exemplo básico de como configurar o input `filestream` no arquivo `filebeat.yml`:
+
+```yaml
+filebeat.inputs:
+- type: filestream
+  paths:
+    - /var/log/*.log
+  exclude_files: ['.gz$']
+  harvester_buffer_size: 16384
+  encoding: utf-8
+  max_bytes: 10485760
+```
+
+##### Parâmetros do Input `filestream`
+
+- `type`: Define o tipo de input, neste caso, `filestream`.
+- `paths`: Lista dos caminhos dos arquivos para coletar os logs. Pode usar wildcards.
+- `exclude_files`: Uma lista de padrões regex para excluir arquivos.
+- `harvester_buffer_size`: Define o tamanho do buffer usado para ler cada linha do arquivo.
+- `encoding`: Define a codificação dos arquivos lidos.
+- `max_bytes`: Tamanho máximo de mensagem que será lido de cada linha do arquivo.
+
+#### Considerações Adicionais
+
+- **Monitoramento de Novos Arquivos**: O input `filestream` é eficiente em monitorar diretórios para novos arquivos ou alterações em arquivos existentes, tornando-o ideal para logs que são rotacionados regularmente.
+- **Multilinhas**: É possível configurar padrões para lidar com logs multilinhas, útil para stack traces ou logs formatados em várias linhas.
+- **Performance**: Ajustes como `harvester_buffer_size` e `max_bytes` podem ser cruciais para otimizar a performance, especialmente em ambientes com grande volume de logs.
+
+Lembre-se de ajustar a configuração conforme as necessidades específicas do seu ambiente e dos tipos de logs que você está coletando. Mais detalhes em: [https://www.elastic.co/guide/en/beats/filebeat/current/configuration-filebeat-options.html](https://www.elastic.co/guide/en/beats/filebeat/current/configuration-filebeat-options.html)
+
+#### Uso de Multiline no Filebeat
+
+O suporte a logs multilinha no Filebeat é essencial para lidar com logs que consistem em múltiplas linhas, como é comum em stack traces de erros em aplicações Java. Em um log multilinha, uma mensagem de erro pode se estender por várias linhas, e é importante que essas linhas sejam tratadas como uma única entrada de log para análise correta.
+
+O Filebeat usa expressões regulares para identificar a primeira linha de uma nova mensagem de log. Quando ele encontra uma linha que não corresponde à expressão regular, ele a trata como parte da mensagem de log anterior.
+
+##### Exemplo de Configuração Multilinha para Logs de Aplicações Java
+
+Vamos configurar um input `filestream` no Filebeat para tratar logs multilinha de uma aplicação Java. Stack traces em Java geralmente começam com uma linha contendo uma exceção e são seguidas por várias linhas, cada uma começando com um espaço em branco (geralmente um tab ou quatro espaços).
+
+Aqui está um exemplo de como configurar isso no `filebeat.yml`:
+
+```yaml
+filebeat.inputs:
+- type: filestream
+  paths:
+    - /caminho/para/seus/logs/*.log
+  parsers:
+    - multiline:
+        type: pattern
+        pattern: '^[[:space:]]+(at|\.{3})\b|^Caused by:'
+        negate: false
+        match: after
+```
+
+##### Explicação dos Parâmetros Multilinha
+
+- `type`: Define o tipo de input, neste caso, `filestream`.
+- `paths`: Caminhos dos arquivos de log para monitorar.
+- `parsers`: Define os parsers a serem usados, neste caso, `multiline`.
+- `multiline.type`: Tipo do parser multilinha, que é `pattern`.
+- `multiline.pattern`: A expressão regular usada para identificar a primeira linha de uma nova mensagem de log. Neste caso, ela procura por linhas que começam com espaços seguidos de "at" ou "...", ou linhas que começam com "Caused by:".
+- `multiline.negate`: Define se o padrão deve ser negado (`true`) ou não (`false`).
+- `multiline.match`: Define como a linha atual deve ser combinada com as anteriores. `after` significa que a linha atual é parte da mensagem de erro se ela seguir uma linha que corresponda ao padrão.
+
+
+
+##### Considerações Adicionais
+
+- **Teste sua Configuração**: Sempre teste sua configuração com alguns exemplos de logs para garantir que as expressões regulares estão funcionando como esperado. Segue um bom site para validar a expressão multiline [Teste de Multiline em GO Playground](https://play.golang.org/p/uAd5XHxscu)
+- **Ajuste conforme Necessário**: Dependendo da formatação exata dos logs da sua aplicação, você pode precisar ajustar a expressão regular.
+- **Performance**: Tenha em mente que o processamento de logs multilinha pode ser mais intensivo em termos de recursos, então monitore a performance conforme necessário.
