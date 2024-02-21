@@ -174,7 +174,22 @@ filebeat.inputs:
 - `multiline.negate`: Define se o padrão deve ser negado (`true`) ou não (`false`).
 - `multiline.match`: Define como a linha atual deve ser combinada com as anteriores. `after` significa que a linha atual é parte da mensagem de erro se ela seguir uma linha que corresponda ao padrão.
 
+A combinação dos parâmetros `multiline.match` e `multiline.negate` no Filebeat determina como as linhas são agrupadas em mensagens multilinha. Esses parâmetros trabalham juntos para definir o início e o fim de um evento de log multilinha. Aqui está uma tabela que explica o resultado esperado para cada combinação desses parâmetros:
 
+| `multiline.match` | `multiline.negate` | Descrição                                                                                       | Resultado Esperado                                                                                     |
+|-------------------|--------------------|-------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------|
+| `after`           | `true`             | Uma nova mensagem começa quando a linha **não** corresponde ao padrão.                          | Linhas são agrupadas até que uma linha não corresponda ao padrão, indicando o início de um novo evento. |
+| `after`           | `false`            | Uma nova mensagem começa quando a linha corresponde ao padrão.                                  | Linhas são agrupadas após uma linha que corresponde ao padrão, formando um evento.                     |
+| `before`          | `true`             | Uma nova mensagem começa quando a linha seguinte **não** corresponde ao padrão.                 | Uma linha que não corresponde ao padrão é agrupada com as linhas seguintes até encontrar uma que corresponda. |
+| `before`          | `false`            | Uma nova mensagem começa quando a linha seguinte corresponde ao padrão.                         | Uma linha que corresponde ao padrão é considerada o início de um novo evento, agrupando as linhas que seguem. |
+
+##### Exemplos de Uso
+
+- **Logs de Stack Trace (Java, .NET, etc.)**: Geralmente usamos `multiline.match: after` e `multiline.negate: false`. Aqui, uma mensagem de erro (que corresponde ao padrão) marca o início de um stack trace, e as linhas subsequentes (que não correspondem ao padrão) são agrupadas com esta linha até que uma nova linha que corresponda ao padrão apareça.
+
+- **Logs de Início de Evento**: Se um log tem um marcador específico no início de cada evento, você pode usar `multiline.match: before` e `multiline.negate: false`. Neste caso, cada vez que uma linha corresponde ao padrão, ela é tratada como o início de um novo evento.
+
+Essas combinações permitem um alto grau de flexibilidade para lidar com diferentes formatos de logs multilinha, garantindo que os eventos de log sejam corretamente agrupados e interpretados pelo Filebeat.
 
 ##### Considerações Adicionais
 
