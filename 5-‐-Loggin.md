@@ -131,7 +131,7 @@ filebeat.inputs:
 - `encoding`: Define a codificação dos arquivos lidos.
 - `max_bytes`: Tamanho máximo de mensagem que será lido de cada linha do arquivo.
 
-#### Considerações Adicionais
+##### Considerações Adicionais
 
 - **Monitoramento de Novos Arquivos**: O input `filestream` é eficiente em monitorar diretórios para novos arquivos ou alterações em arquivos existentes, tornando-o ideal para logs que são rotacionados regularmente.
 - **Multilinhas**: É possível configurar padrões para lidar com logs multilinhas, útil para stack traces ou logs formatados em várias linhas.
@@ -271,3 +271,63 @@ Os processadores no Filebeat são usados para realizar transformações e melhor
 - **Performance**: Alguns processadores podem ser mais intensivos em termos de recursos. Monitore a performance do Filebeat, especialmente ao usar processadores complexos ou em grande quantidade.
 
 Os processadores oferecem uma maneira poderosa de pré-processar dados de log, permitindo uma coleta de dados mais eficiente e relevante para suas necessidades de análise e monitoramento.
+
+### Condicionais no Filebeat
+
+As condicionais no Filebeat permitem controlar o fluxo de processamento de eventos com base em critérios específicos. Elas são usadas para determinar se um determinado processador deve ser aplicado a um evento ou se um evento deve ser enviado para um destino específico no output. As condicionais são fundamentais para criar configurações dinâmicas e eficientes, permitindo que você refine e direcione seus dados de log de acordo com as necessidades específicas.
+
+#### Funcionamento das Condicionais
+
+As condicionais no Filebeat são baseadas em condições que podem incluir verificações de existência de campo, comparações de valores, correspondência de regex, entre outras. Elas são frequentemente usadas em conjunto com processadores ou na definição de outputs para direcionar o fluxo de dados.
+
+##### Exemplos de Uso de Condicionais
+
+1. **Condicionais em Processadores**:
+   Suponha que você queira adicionar um campo a um evento, mas apenas se outro campo específico existir.
+
+   ```yaml
+   processors:
+     - add_fields:
+         when:
+             has_fields: ['user.id']
+         fields:
+             user_authenticated: true
+         target: ''
+   ```
+
+   Neste exemplo, o campo `user_authenticated` é adicionado somente se o campo `user.id` existir no evento.
+
+2. **Condicionais no Output**:
+   Você pode querer enviar logs para diferentes instâncias do Elasticsearch com base no nível de log.
+
+   ```yaml
+   output.elasticsearch:
+     hosts: ["http://elasticsearch-prod:9200"]
+     when:
+         equals:
+             log.level: "ERROR"
+
+   output.elasticsearch:
+     hosts: ["http://elasticsearch-dev:9200"]
+     when:
+         not:
+             equals:
+                 log.level: "ERROR"
+   ```
+
+   Aqui, os eventos com nível de log `ERROR` são enviados para um cluster Elasticsearch, enquanto todos os outros eventos são enviados para outro.
+
+##### Possibilidades com Condicionais
+
+- **Verificações de Existência**: `has_field`, `has_fields`.
+- **Comparação de Valores**: `equals`, `not`, `less_than`, `greater_than`.
+- **Padrões de Regex**: `regexp`, `not_regexp`.
+- **Combinações**: `and`, `or`, `not` para combinar várias condições.
+
+##### Considerações ao Usar Condicionais
+
+- **Desempenho**: Embora as condicionais sejam poderosas, elas podem adicionar complexidade à configuração. Use-as de maneira ponderada para não impactar negativamente o desempenho.
+- **Teste Cuidadosamente**: As condicionais podem alterar significativamente o fluxo de dados. Teste as configurações em um ambiente controlado para garantir que elas funcionem como esperado.
+- **Clareza na Configuração**: Mantenha as condicionais o mais simples possível para facilitar a manutenção e o entendimento da configuração.
+
+Usar condicionais no Filebeat permite um controle refinado sobre o processamento e roteamento de eventos, tornando-o uma ferramenta extremamente flexível e poderosa para o gerenciamento de logs.
