@@ -67,7 +67,7 @@ Explicações sobre a tabela:
 
 - **Coluna vs Campo**: No Elasticsearch, um 'campo' é como uma 'coluna' em uma tabela de banco de dados relacional. Cada campo representa um tipo específico de dado, como texto, data, número etc., que é usado para indexar os documentos de maneira eficiente.
 
-### 2.3. Instalação e Configuração do Elasticsearch
+### 2.3. Instalação e Configuração do Elasticsearch - Single Node
 
 #### Instalação do Elasticsearch em Modo Single-node com Segurança e TLS
 
