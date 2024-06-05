@@ -1,18 +1,18 @@
 ## Instalando e configurando a Aplicação Find Search
 
-### Instalação da Aplicação Find Search
+### Instalação da Aplicação Elasticflix
 ##### Passo 1: Requisitos Iniciais: 
 Instalando pacotes iniciais: 
 
 ```bash 
-sudo apt install git python3-venv 
+sudo apt install git
 ``` 
 
-#### Passo 2: Baixando a aplicação Find Search:
+#### Passo 2: Baixando o repositório Elasticflix:
 ```bash
-cd ~
-wget https://github.com/tornis/datasets/raw/master/find_search.tar.gz 
-tar zxfv find_search.tar.gz
+cd /opt
+git clone https://github.com/elastic/observability-examples.git 
+ls -la
 ```
 
 #### Passo 3: Criando o ambiente virtual Python
