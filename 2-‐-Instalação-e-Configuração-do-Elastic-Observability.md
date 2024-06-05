@@ -445,6 +445,7 @@ cd /opt/elastic/elastic-instancia1
 Salve o Token
 
 ```bash
+cd /opt/elastic
 tar zxfv elasticsearch-8.12.1-linux-x86_64.tar.gz
 $ mv elasticsearch-8.12.1 elastic-instancia3
 ```
