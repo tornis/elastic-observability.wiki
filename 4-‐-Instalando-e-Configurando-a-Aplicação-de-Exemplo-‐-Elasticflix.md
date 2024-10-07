@@ -10,8 +10,9 @@ sudo apt install git
 
 #### Passo 2: Baixando o repositório Elasticflix:
 ```bash
-cd /opt
-git clone https://github.com/elastic/observability-examples.git 
+cd /opt/elastic
+git clone https://github.com/elastic/observability-examples.git
+cd observability-examples/Elastiflix/
 ls -la
 ```
 
