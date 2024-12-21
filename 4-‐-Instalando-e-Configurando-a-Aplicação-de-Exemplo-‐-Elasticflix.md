@@ -1,4 +1,4 @@
-## Instalando e configurando a Aplicação Find Search
+## Instalando e configurando a Aplicação Elasticflix
 
 ### Instalação da Aplicação Elasticflix
 ##### Passo 1: Requisitos Iniciais: 
